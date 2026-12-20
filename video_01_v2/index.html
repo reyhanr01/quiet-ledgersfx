@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:," />
+  <title>Quiet Ledger — Video #1 v2 (High-Retention 3D)</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/studio/node_modules/three/build/three.module.js"
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px; height: 1920px; overflow: hidden;
+      background: #0d0c0b;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+    #stage {
+      position: relative; width: 1080px; height: 1920px; overflow: hidden;
+      background: #0d0c0b;
+    }
+    #webgl {
+      position: absolute; inset: 0; width: 1080px; height: 1920px; display: block;
+      transform-origin: center center;
+    }
+    #vignette {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 42%, transparent 44%, rgba(13,12,11,0.48) 100%),
+        linear-gradient(to bottom, rgba(13,12,11,0.48) 0%, transparent 17%, transparent 58%, rgba(13,12,11,0.72) 79%, rgba(13,12,11,0.92) 100%);
+    }
+    #whip-veil {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      background: linear-gradient(90deg, rgba(13,12,11,0.95) 0%, rgba(229,190,103,0.16) 50%, rgba(13,12,11,0.95) 100%);
+    }
+    #blackout {
+      position: absolute; inset: 0; pointer-events: none; background: #0d0c0b; opacity: 0;
+    }
+    /* Split-screen dimming spotlights for Scene 8 */
+    #split-dim-l, #split-dim-r {
+      position: absolute; top: 0; bottom: 0; width: 540px; pointer-events: none; opacity: 0;
+      background: rgba(8, 10, 14, 0.56);
+    }
+    #split-dim-l { left: 0; }
+    #split-dim-r { left: 540px; }
+    #split-line {
+      position: absolute; top: 0; bottom: 0; left: 538px; width: 4px;
+      background: linear-gradient(to bottom, rgba(229,190,103,0.15), rgba(229,190,103,0.95) 25%, rgba(229,190,103,0.95) 75%, rgba(229,190,103,0.15));
+      box-shadow: 0 0 22px rgba(229,190,103,0.65);
+      pointer-events: none; opacity: 0;
+    }
+    /* Hook Pill Banner */
+    #hook-pill {
+      position: absolute; top: 215px; left: 50%; transform: translateX(-50%);
+      padding: 20px 44px; border-radius: 999px;
+      background: rgba(13, 12, 11, 0.88);
+      border: 2.5px solid rgba(229, 190, 103, 0.65);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.6);
+      color: #e5be67; font-size: 40px; font-weight: 800; letter-spacing: 0.3px;
+      white-space: nowrap; pointer-events: none; opacity: 0;
+    }
+    /* Dynamic floating callout badges synced to spoken words */
+    .callout {
+      position: absolute; left: 50%; transform: translateX(-50%) scale(0.85);
+      padding: 14px 32px; border-radius: 18px;
+      background: rgba(13, 12, 11, 0.88);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.62);
+      font-weight: 900; letter-spacing: 0.6px; white-space: nowrap;
+      pointer-events: none; opacity: 0;
+    }
+    .callout.gold {
+      border: 2.5px solid rgba(229, 190, 103, 0.78);
+      color: #e5be67;
+    }
+    .callout.warn {
+      border: 2.5px solid rgba(235, 118, 92, 0.82);
+      color: #f49b84;
+    }
+    .callout.cool {
+      border: 2.5px solid rgba(155, 190, 232, 0.62);
+      color: #b7d0ec;
+    }
+    #badge-center { top: 315px; font-size: 46px; }
+    #badge-left { left: 26%; top: 395px; font-size: 36px; padding: 12px 26px; }
+    #badge-right { left: 74%; top: 395px; font-size: 36px; padding: 12px 26px; }
+    #badge-sub { top: 410px; font-size: 32px; padding: 10px 26px; }
+
+    .label-row {
+      position: absolute; top: 285px; left: 0; right: 0;
+      display: flex; justify-content: space-around; pointer-events: none; opacity: 0;
+    }
+    .split-tag {
+      padding: 11px 26px; border-radius: 999px;
+      font-size: 26px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+      background: rgba(13,12,11,0.82);
+    }
+    .split-tag.left { color: #b7c8de; border: 2px solid rgba(183,200,222,0.48); }
+    .split-tag.right { color: #e5be67; border: 2px solid rgba(229,190,103,0.72); }
+
+    /* Karaoke word-by-word bold captions */
+    #caption-wrap {
+      position: absolute; left: 68px; right: 68px; bottom: 420px;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 185px; pointer-events: none;
+    }
+    #caption {
+      text-align: center; font-size: 70px; font-weight: 900; line-height: 1.18;
+      letter-spacing: 0.2px; color: #f3efe6;
+      paint-order: stroke fill;
+      -webkit-text-stroke: 12px #0d0c0b;
+      text-shadow: 0 10px 24px rgba(0, 0, 0, 0.78);
+    }
+    #caption .word { display: inline-block; margin: 0 8px; transform-origin: center bottom; }
+    #caption .word.active { color: #e5be67; }
+    #caption .word.spoken { color: #f3efe6; }
+    #caption .word.upcoming { color: rgba(243, 239, 230, 0.88); }
+
+    #watermark {
+      position: absolute; left: 0; right: 0; bottom: 215px; text-align: center;
+      color: rgba(229, 190, 103, 0.65); font-size: 26px; font-weight: 800;
+      letter-spacing: 8px; text-transform: uppercase; pointer-events: none;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    }
+    /* Crisp minimal top progress bar (proven TikTok retention booster!) */
+    #progress-track {
+      position: absolute; top: 120px; left: 90px; right: 90px; height: 6px;
+      border-radius: 99px; background: rgba(243,239,230,0.14); overflow: hidden; pointer-events: none;
+    }
+    #progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #c99d43, #f3d589);
+      border-radius: 99px;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="webgl" width="1080" height="1920"></canvas>
+    <div id="vignette"></div>
+    <div id="split-dim-l"></div>
+    <div id="split-dim-r"></div>
+    <div id="split-line"></div>
+    <div id="progress-track"><div id="progress-fill"></div></div>
+
+    <div id="hook-pill">Same $10,000 raise. Two lives.</div>
+    <div id="s5-labels" class="label-row">
+      <div class="split-tag right">Income</div>
+      <div class="split-tag left">Spending</div>
+    </div>
+    <div id="s8-labels" class="label-row">
+      <div class="split-tag left">Spent it all</div>
+      <div class="split-tag right">Kept the gap</div>
+    </div>
+
+    <div id="badge-center" class="callout gold">+$10,000</div>
+    <div id="badge-sub" class="callout warn"></div>
+    <div id="badge-left" class="callout cool">$2,000 · LIFE</div>
+    <div id="badge-right" class="callout gold">$8,000 · KEPT</div>
+
+    <div id="caption-wrap"><div id="caption"></div></div>
+    <div id="watermark">QUIET LEDGER</div>
+    <div id="whip-veil"></div>
+    <div id="blackout"></div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import {
+      PALETTE, mat, rbox, getAsphaltMaterial,
+      createBlockyCharacter, poseCharacter,
+      createDeskLamp, createDesk, createChair,
+      createNotebook, createCoin, createEnvelope, createEnvelopeStack,
+      createCar, createStarryWindow, createFloatingOrbs,
+      createRainStreaks, createSteamPuffs, createGlassJarWithCoins,
+      createArmchair, createSuburbanHouse, createKeyFob,
+    } from '/studio/diorama3d.js';
+    import {
+      clamp, lerp, smoothstep, easeInOutCubic, easeOutCubic,
+      easeOutBounce, easeOutBack, applyCameraMove, whipPanAmount,
+    } from '/studio/motion.js';
+
+    const W = 1080, H = 1920;
+    const canvas = document.getElementById('webgl');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(W, H, false);
+    renderer.setPixelRatio(1);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.22;
+
+    const timingsData = await fetch('/video_01_v2/timings.json').then(r => r.json());
+    const TOTAL = timingsData.total_duration;
+    const sceneMeta = timingsData.scenes;
+
+    const CUTS = [0];
+    for (let i = 1; i < sceneMeta.length; i++) {
+      CUTS.push(sceneMeta[i].clip_start_global + 0.14);
+    }
+    CUTS.push(TOTAL + 0.5);
+
+    const norm = w => w.toLowerCase().replace(/[^a-z0-9]/g, '');
+    function wordT(sid, needle, fallbackFrac = 0.5) {
+      const sc = sceneMeta[sid - 1];
+      const n = norm(needle);
+      for (const w of sc.words) {
+        if (norm(w.text).includes(n)) return sc.vo_start_global + w.start;
+      }
+      return sc.vo_start_global + sc.vo_duration * fallbackFrac;
+    }
+
+    // Export resolved beat cues so Python sfx mixer can lock onto the exact same timestamps!
+    const BEATS = {
+      s1_raise: wordT(1, 'ten', 0.42),
+      s2_suv: wordT(2, 'brand', 0.35),
+      s2_pay: wordT(2, 'payment', 0.80),
+      s3_sedan: wordT(3, 'sedan', 0.30),
+      s3_home: wordT(3, 'home', 0.48),
+      s3_split: wordT(3, 'split', 0.65),
+      s4_two: wordT(4, 'two', 0.05),
+      s4_eight: wordT(4, 'eight', 0.52),
+      s4_savings: wordT(4, 'savings', 0.72),
+      s5_raise: wordT(5, 'raise', 0.38),
+      s5_floor: wordT(5, 'floor', 0.78),
+      s5_normal: wordT(5, 'normal', 0.90),
+      s6_payment: wordT(6, 'payment', 0.72),
+      s7_months: wordT(7, 'months', 0.52),
+      s8_one: wordT(8, 'one', 0.44),
+      s8_other: wordT(8, 'other', 0.80),
+      s9_gap: wordT(9, 'gap', 0.34),
+      s9_save: wordT(9, 'save', 0.76),
+    };
+    window.__BEATS = BEATS;
+
+    // ── Shared helpers ───────────────────────────────────────────────────────
+    function makeScene(bgHex = PALETTE.charcoal, fogNear = 14, fogFar = 34) {
+      const s = new THREE.Scene();
+      s.background = new THREE.Color(bgHex);
+      s.fog = new THREE.Fog(bgHex, fogNear, fogFar);
+      const cam = new THREE.PerspectiveCamera(50, W / H, 0.1, 85);
+      return { scene: s, camera: cam };
+    }
+    function addBaseLights(scene, warm = true) {
+      scene.add(new THREE.HemisphereLight(warm ? 0x90a8d4 : 0x8aaad8, 0x3f3023, warm ? 0.96 : 1.02));
+      const rim = new THREE.DirectionalLight(warm ? 0xffe4b8 : 0x9dc0ee, 0.86);
+      rim.position.set(-4, 5, 5);
+      scene.add(rim);
+      const front = new THREE.DirectionalLight(warm ? 0x9ab0d6 : 0x8cb0e0, 0.50);
+      front.position.set(3, 3, 6);
+      scene.add(front);
+    }
+    function addRoomBox(scene, wallColor = PALETTE.roomWall, floorColor = 0x1b1511) {
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), mat(floorColor, { roughness: 0.88 }));
+      floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
+      const wall = new THREE.Mesh(new THREE.PlaneGeometry(16, 12), mat(wallColor, { roughness: 0.92 }));
+      wall.position.set(0, 5.5, -2.8); wall.receiveShadow = true;
+      scene.add(floor, wall);
+    }
+    function makeGlowSprite(size, innerCol, midCol, outerCol) {
+      const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+      g.addColorStop(0.0, innerCol); g.addColorStop(0.26, midCol); g.addColorStop(0.62, outerCol); g.addColorStop(1.0, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 256);
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+      sp.scale.set(size, size, 1);
+      return sp;
+    }
+
+    // ── SCENE 1: Desk at Midnight (+$10,000 Envelope Hook) ───────────────────
+    const s1 = makeScene(0x101218, 12, 30);
+    addBaseLights(s1.scene, true); addRoomBox(s1.scene, PALETTE.roomWall, 0x1c1510);
+    const s1Win = createStarryWindow(3.5, 3.0, false); s1Win.position.set(0.1, 3.08, -2.72);
+    const s1Desk = createDesk(3.5, 1.6, 1.12, PALETTE.woodDark); s1Desk.position.set(0.1, 0, -1.0);
+    const s1Chair = createChair(PALETTE.woodDark); s1Chair.position.set(-0.62, 0, -1.86); s1Chair.rotation.y = 0.28;
+    const s1Char = createBlockyCharacter({ hoodie: true }); s1Char.root.position.set(-0.56, 0.24, -1.78); s1Char.root.rotation.y = 0.40;
+    const s1Lamp = createDeskLamp(1.0, true); s1Lamp.group.position.set(1.25, 1.19, -1.08);
+    const s1Book = createNotebook(0.95); s1Book.position.set(-0.08, 1.19, -0.96); s1Book.rotation.y = 0.08;
+    const s1Env = createEnvelope(1.1); s1Env.position.set(0.68, 1.21, -0.78); s1Env.rotation.y = -0.32;
+    const s1EnvGlow = makeGlowSprite(1.3, 'rgba(255,226,138,0.85)', 'rgba(229,190,103,0.35)', 'rgba(0,0,0,0)');
+    s1EnvGlow.position.set(0.68, 1.32, -0.78);
+    const s1Specks = createFloatingOrbs(6, 2.2, 1.8, 1.5); s1Specks.group.position.set(0.7, 1.9, -1.0);
+    s1.scene.add(s1Win, s1Desk, s1Chair, s1Char.root, s1Lamp.group, s1Book, s1Env, s1EnvGlow, s1Specks.group);
+
+    // ── SCENE 2: Parking Lot + Brand-New SUV (2 Camera Angles!) ──────────────
+    const s2 = makeScene(0x0c1322, 14, 36);
+    addBaseLights(s2.scene, false);
+    const s2Floor = new THREE.Mesh(new THREE.PlaneGeometry(38, 38), getAsphaltMaterial());
+    s2Floor.rotation.x = -Math.PI / 2; s2Floor.receiveShadow = true; s2.scene.add(s2Floor);
+    for (let i = -2; i <= 2; i++) {
+      const line = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 5.4), mat(0x646b78, { roughness: 0.85 }));
+      line.rotation.x = -Math.PI / 2; line.position.set(i * 2.75, 0.01, -0.4); s2.scene.add(line);
+    }
+    for (let i = 0; i < 10; i++) {
+      const bh = 3.2 + (i % 4) * 1.5, bw = 2.0 + (i % 3) * 0.6;
+      const b = rbox(bw, bh, 2.0, 0.08, mat(0x131b2d, { roughness: 0.9 }));
+      b.position.set(-12 + i * 2.7, bh / 2, -13 - (i % 2) * 2.5); s2.scene.add(b);
+      const winDot = new THREE.Mesh(new THREE.PlaneGeometry(0.35, 0.25), new THREE.MeshBasicMaterial({ color: 0xf2c975 }));
+      winDot.position.set(b.position.x, bh * 0.62, b.position.z + 1.02); s2.scene.add(winDot);
+    }
+    const pole = rbox(0.16, 5.4, 0.16, 0.03, mat(0x323845, { roughness: 0.55, metalness: 0.45 })); pole.position.set(-1.35, 2.7, -2.5);
+    const arm = rbox(1.7, 0.14, 0.14, 0.03, mat(0x323845, { roughness: 0.55, metalness: 0.45 })); arm.position.set(-0.6, 5.3, -2.5);
+    const head = rbox(0.75, 0.16, 0.42, 0.04, mat(0xffe19c, { emissive: PALETTE.gold, emissiveIntensity: 3.2 })); head.position.set(0.15, 5.2, -2.5);
+    const s2Light = new THREE.PointLight(PALETTE.goldBright, 26, 20, 1.3); s2Light.position.set(0.15, 4.9, -1.6); s2Light.castShadow = true;
+    const s2Fill = new THREE.PointLight(0xaec6eb, 16, 20, 1.25); s2Fill.position.set(3.4, 2.8, 5.2);
+    const s2Halo = makeGlowSprite(5.6, 'rgba(255,228,155,0.42)', 'rgba(229,185,95,0.16)', 'rgba(0,0,0,0)'); s2Halo.position.set(0.15, 4.7, -2.3);
+    s2.scene.add(pole, arm, head, s2Light, s2Fill, s2Halo);
+    const s2Suv = createCar('suv'); s2Suv.position.set(-0.4, 0, -0.45); s2Suv.rotation.y = 0.68;
+    const s2HeadGlowL = makeGlowSprite(1.3, 'rgba(255,244,205,0.85)', 'rgba(255,215,130,0.3)', 'rgba(0,0,0,0)');
+    s2HeadGlowL.position.set(0.28, 1.0, 1.55);
+    const s2HeadGlowR = s2HeadGlowL.clone(); s2HeadGlowR.position.set(1.06, 1.0, 0.90);
+    const s2Char = createBlockyCharacter({ hoodie: false, shirtColor: 0x262d38 }); s2Char.root.position.set(1.62, 0, 0.85); s2Char.root.rotation.y = -0.58;
+    s2.scene.add(s2Suv, s2HeadGlowL, s2HeadGlowR, s2Char.root);
+
+    // ── SCENE 3: Modest Paid-Off Sedan & Warm Home (2 Camera Angles!) ────────
+    const s3 = makeScene(0x0c162b, 14, 38);
+    addBaseLights(s3.scene, true);
+    const s3Ground = new THREE.Mesh(new THREE.PlaneGeometry(36, 36), mat(0x16241d, { roughness: 0.95 })); s3Ground.rotation.x = -Math.PI / 2; s3Ground.receiveShadow = true;
+    const s3MoonFill = new THREE.PointLight(0x9fc4f0, 18, 22, 1.2); s3MoonFill.position.set(1.8, 4.4, 7.6);
+    const drive = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 10), mat(0x282c33, { roughness: 0.88 })); drive.rotation.x = -Math.PI / 2; drive.position.set(-1.3, 0.01, 2.0);
+    const walkPath = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 7.5), mat(0x3a3734, { roughness: 0.9 })); walkPath.rotation.x = -Math.PI / 2; walkPath.position.set(1.2, 0.015, 1.5);
+    const s3House = createSuburbanHouse(); s3House.position.set(0.6, 0, -3.2);
+    const s3Sedan = createCar('sedan'); s3Sedan.position.set(-1.35, 0, 1.2); s3Sedan.rotation.y = 0.04;
+    const s3Char = createBlockyCharacter({ hoodie: true });
+    const s3Env = createEnvelope(0.76); s3Env.position.set(0, -0.72, 0.14); s3Env.rotation.x = 0.4; s3Char.armRPivot.add(s3Env);
+    for (const [tx, tz, sc] of [[-4.2, -1.5, 1.05], [4.6, -2.0, 1.15]]) {
+      const trunk = rbox(0.32, 1.3, 0.32, 0.04, mat(PALETTE.woodDark)); trunk.position.set(tx, 0.65 * sc, tz);
+      const fol = new THREE.Mesh(new THREE.DodecahedronGeometry(1.1 * sc, 0), mat(0x1f3328, { roughness: 0.9 })); fol.position.set(tx, 2.1 * sc, tz); fol.castShadow = true;
+      s3.scene.add(trunk, fol);
+    }
+    s3.scene.add(s3Ground, s3MoonFill, drive, walkPath, s3House, s3Sedan, s3Char.root);
+
+    // ── SCENE 4: Exact Word-Synced Coin Split (2 vs 8 Coins!) ────────────────
+    const s4 = makeScene(0x100e0d, 12, 28);
+    addBaseLights(s4.scene, true); addRoomBox(s4.scene, PALETTE.roomWallWarm, 0x1a1410);
+    const s4Win = createStarryWindow(3.3, 2.8, false); s4Win.position.set(-0.2, 2.98, -2.72);
+    const s4Desk = createDesk(3.9, 2.1, 1.12, PALETTE.woodDark); s4Desk.position.set(0, 0, -0.9);
+    const s4Lamp = createDeskLamp(1.08, true); s4Lamp.group.position.set(1.26, 1.19, -1.26);
+    const s4Book = createNotebook(1.05); s4Book.position.set(-0.08, 1.19, -0.42); s4Book.rotation.y = 0.06;
+    const s4Pencil = rbox(0.055, 0.055, 0.92, 0.02, mat(PALETTE.woodLight, { roughness: 0.7 })); s4Pencil.position.set(0.86, 1.22, -0.40); s4Pencil.rotation.y = -0.35;
+    s4.scene.add(s4Win, s4Desk, s4Lamp.group, s4Book, s4Pencil);
+    const s4LeftCoins = [];
+    for (let i = 0; i < 2; i++) {
+      const c = createCoin(0.27, 0.084); c.position.set(-0.62, 1.24 + i * 0.088, -1.14); s4.scene.add(c); s4LeftCoins.push(c);
+    }
+    const s4RightCoins = [];
+    for (let i = 0; i < 8; i++) {
+      const c = createCoin(0.27, 0.084); c.position.set(0.32, 1.24 + i * 0.088, -1.16); s4.scene.add(c); s4RightCoins.push(c);
+    }
+
+    // ── SCENE 5: Rising "New Normal" Floor Metaphor ──────────────────────────
+    const s5 = makeScene(0x0c0e14, 12, 32);
+    s5.scene.add(new THREE.HemisphereLight(0x5b6c88, 0x12141b, 0.80));
+    const s5FrontFill = new THREE.DirectionalLight(0xaac2e2, 0.56); s5FrontFill.position.set(2.5, 4.0, 7.0); s5.scene.add(s5FrontFill);
+    const s5Glow = makeGlowSprite(14.5, 'rgba(255,244,205,0.68)', 'rgba(229,190,103,0.34)', 'rgba(185,130,45,0.08)');
+    s5Glow.position.set(0, 4.6, -5.2); s5.scene.add(s5Glow);
+    const s5TopLight = new THREE.PointLight(PALETTE.goldBright, 26, 24, 1.25); s5TopLight.position.set(0, 5.2, -1.5); s5.scene.add(s5TopLight);
+    const s5CharRim = new THREE.PointLight(0xffe5a8, 16, 12, 1.3); s5.scene.add(s5CharRim);
+    for (let i = 0; i < 6; i++) {
+      const tick = new THREE.Mesh(new THREE.BoxGeometry(8.5, 0.025, 0.025), new THREE.MeshBasicMaterial({ color: i < 2 ? 0x3a475e : 0x7c6438, transparent: true, opacity: 0.48 }));
+      tick.position.set(0, 0.6 + i * 0.95, -2.6); s5.scene.add(tick);
+    }
+    const s5OldFloor = rbox(7.2, 0.20, 3.6, 0.04, mat(0x161a22, { roughness: 0.92 })); s5OldFloor.position.set(0, 0.1, -0.4); s5.scene.add(s5OldFloor);
+    const s5IncBar = rbox(0.88, 1.0, 0.88, 0.08, mat(PALETTE.gold, { roughness: 0.30, metalness: 0.58, emissive: 0x996d1e, emissiveIntensity: 0.60 }));
+    s5IncBar.position.set(-1.72, 0.7, -1.55); s5.scene.add(s5IncBar);
+    const s5ExpBar = rbox(0.88, 1.0, 0.88, 0.08, mat(0x4f6888, { roughness: 0.42, metalness: 0.28, emissive: 0x20314a, emissiveIntensity: 0.44 }));
+    s5ExpBar.position.set(1.72, 0.7, -1.55); s5.scene.add(s5ExpBar);
+    const s5Platform = new THREE.Group();
+    const s5Slab = rbox(4.8, 0.22, 1.55, 0.06, mat(0x282b34, { roughness: 0.58 }));
+    const s5Edge = new THREE.Mesh(new THREE.BoxGeometry(4.62, 0.055, 0.09), mat(PALETTE.goldBright, { emissive: PALETTE.gold, emissiveIntensity: 2.3 }));
+    s5Edge.position.set(0, 0.06, 0.76);
+    const s5GlowLine = new THREE.Mesh(new THREE.BoxGeometry(4.62, 0.04, 0.09), mat(PALETTE.goldBright, { emissive: PALETTE.gold, emissiveIntensity: 1.6 }));
+    s5GlowLine.position.set(0, -0.07, 0.76);
+    s5Platform.add(s5Slab, s5Edge, s5GlowLine);
+    const s5Char = createBlockyCharacter({ hoodie: true, shirtColor: 0x3b404c }); s5Char.root.position.set(0, 0.11, 0.05);
+    s5Platform.add(s5Char.root); s5.scene.add(s5Platform);
+
+    // ── SCENE 6: 6 Months Later — Rainy Desk Stress (2-Beat Punch!) ──────────
+    const s6 = makeScene(0x0c0e16, 12, 28);
+    addBaseLights(s6.scene, false); addRoomBox(s6.scene, 0x161a26, 0x14151c);
+    const s6Win = createStarryWindow(3.5, 3.0, true); s6Win.position.set(-0.3, 3.05, -2.72);
+    const s6Rain = createRainStreaks(48, 3.3, 2.8); s6Rain.group.position.set(-0.3, 3.05, -2.66);
+    const s6Desk = createDesk(3.6, 1.65, 1.12, PALETTE.woodDark); s6Desk.position.set(0.05, 0, -1.0);
+    const s6Chair = createChair(0x221b17); s6Chair.position.set(-0.18, 0, -1.84);
+    const s6Char = createBlockyCharacter({ hoodie: false, shirtColor: 0x22262e }); s6Char.root.position.set(-0.18, 0.24, -1.78); s6Char.root.rotation.y = 0.08;
+    // Clone his head material so we can flush his face warm crimson-red when stressed!
+    const s6HeadMesh = s6Char.headPivot.children[0];
+    s6HeadMesh.material = s6HeadMesh.material.clone();
+    const s6StressGlow = makeGlowSprite(1.6, 'rgba(235,68,52,0.52)', 'rgba(205,48,36,0.22)', 'rgba(0,0,0,0)');
+    s6StressGlow.position.set(-0.18, 1.96, -1.35);
+    const s6StressLight = new THREE.PointLight(0xe84838, 0, 5.5, 1.4);
+    s6StressLight.position.set(-0.22, 2.05, -0.95);
+    const cheekMat = mat(0xd9483b, { transparent: true, opacity: 0.48, roughness: 0.6 });
+    const cheekL = rbox(0.14, 0.075, 0.025, 0.02, cheekMat); cheekL.position.set(-0.19, 0.24, 0.305);
+    const cheekR = cheekL.clone(); cheekR.position.x = 0.19;
+    s6Char.headPivot.add(cheekL, cheekR);
+    const s6Lamp = createDeskLamp(1.0, true); s6Lamp.group.position.set(1.26, 1.19, -1.02);
+    const s6BillsL = createEnvelopeStack(12, 3); s6BillsL.position.set(-0.98, 1.19, -0.92);
+    const s6BillsR = createEnvelopeStack(9, 9); s6BillsR.position.set(0.68, 1.19, -1.16);
+    const s6Key = createKeyFob(); s6Key.position.set(0.24, 1.22, -0.58); s6Key.rotation.y = 0.72;
+    s6.scene.add(s6Win, s6Rain.group, s6Desk, s6Chair, s6Char.root, s6StressGlow, s6StressLight, s6Lamp.group, s6BillsL, s6BillsR, s6Key);
+
+    // ── SCENE 7: Calm Armchair + Steaming Mug (Clean Orbital Camera) ─────────
+    const s7 = makeScene(0x0d1019, 12, 30);
+    addBaseLights(s7.scene, true); addRoomBox(s7.scene, 0x1b1e26, 0x241c15);
+    const s7Win = createStarryWindow(4.2, 3.0, false); s7Win.position.set(0.0, 3.08, -2.72);
+    const s7Warm = new THREE.PointLight(PALETTE.goldBright, 14.0, 12.0, 1.35); s7Warm.position.set(2.4, 2.8, 1.2); s7Warm.castShadow = true;
+    const s7Chair = createArmchair(); s7Chair.position.set(0.35, 0, -0.95); s7Chair.rotation.y = -0.32;
+    const s7Char = createBlockyCharacter({ hoodie: true }); s7Char.root.position.set(0.32, 0.34, -0.92); s7Char.root.rotation.y = -0.32;
+    const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.14, 0.28, 16), mat(PALETTE.cream, { roughness: 0.32 })); mug.position.set(0.18, 1.30, -0.34);
+    const s7Steam = createSteamPuffs(7); s7Steam.group.position.set(0.06, 1.48, -0.34);
+    s7.scene.add(s7Win, s7Warm, s7Chair, s7Char.root, mug, s7Steam.group);
+
+    // ── SCENE 8: Dual-Viewport 3D Split-Screen w/ Spotlight Contrast ─────────
+    const s8L = makeScene(0x0c121c, 12, 28);
+    s8L.scene.add(new THREE.HemisphereLight(0x82a4cc, 0x18202c, 0.78));
+    const s8LLight = new THREE.PointLight(0xbdd6f5, 22, 14, 1.25); s8LLight.position.set(0.2, 3.6, 0.5); s8LLight.castShadow = true;
+    const s8LFill = new THREE.DirectionalLight(0xaac8ef, 0.78); s8LFill.position.set(-2, 3, 5);
+    addRoomBox(s8L.scene, 0x182230, 0x141922);
+    const s8LWin = createStarryWindow(2.9, 2.7, true); s8LWin.position.set(0, 3.0, -2.72);
+    const s8LDesk = createDesk(2.9, 1.5, 1.12, 0x2f3640); s8LDesk.position.set(0, 0, -1.0);
+    const s8LChair = createChair(0x232830); s8LChair.position.set(0, 0, -1.86);
+    const s8LChar = createBlockyCharacter({ hoodie: false, shirtColor: 0x232934 }); s8LChar.root.position.set(0, 0.24, -1.78);
+    const s8LB1 = createEnvelopeStack(14, 5); s8LB1.position.set(-0.82, 1.19, -0.82);
+    const s8LB2 = createEnvelopeStack(11, 13); s8LB2.position.set(0.76, 1.19, -1.0);
+    s8L.scene.add(s8LLight, s8LFill, s8LWin, s8LDesk, s8LChair, s8LChar.root, s8LB1, s8LB2);
+    s8L.camera.fov = 58; s8L.camera.aspect = (W / 2) / H; s8L.camera.updateProjectionMatrix();
+
+    const s8R = makeScene(0x16110c, 12, 28);
+    addBaseLights(s8R.scene, true); addRoomBox(s8R.scene, 0x2e2116, 0x241a12);
+    const s8RWin = createStarryWindow(2.9, 2.7, false); s8RWin.position.set(0, 3.0, -2.72);
+    const s8RDesk = createDesk(2.9, 1.5, 1.12, PALETTE.woodMid); s8RDesk.position.set(0, 0, -1.0);
+    const s8RChair = createChair(PALETTE.woodDark); s8RChair.position.set(0, 0, -1.86);
+    const s8RChar = createBlockyCharacter({ hoodie: true }); s8RChar.root.position.set(0, 0.24, -1.78);
+    const s8RLamp = createDeskLamp(0.88, true); s8RLamp.group.position.set(-0.98, 1.19, -1.05); s8RLamp.group.rotation.y = Math.PI;
+    const s8RBook = createNotebook(0.88); s8RBook.position.set(-0.08, 1.19, -0.85);
+    const s8RJar = createGlassJarWithCoins(7); s8RJar.group.position.set(0.78, 1.19, -0.88);
+    s8R.scene.add(s8RWin, s8RDesk, s8RChair, s8RChar.root, s8RLamp.group, s8RBook, s8RJar.group);
+    s8R.camera.fov = 58; s8R.camera.aspect = (W / 2) / H; s8R.camera.updateProjectionMatrix();
+
+    // ── SCENE 9: Hero Closing Shot (Echoes Brand Logo!) ──────────────────────
+    const s9 = makeScene(0x0d0c0b, 12, 28);
+    addBaseLights(s9.scene, true); addRoomBox(s9.scene, 0x1c1814, 0x16110d);
+    const s9Win = createStarryWindow(3.5, 3.0, false); s9Win.position.set(0, 3.08, -2.72);
+    const s9Desk = createDesk(3.7, 1.75, 1.12, PALETTE.woodDark); s9Desk.position.set(0, 0, -1.0);
+    const s9Lamp = createDeskLamp(1.16, true); s9Lamp.group.position.set(-0.62, 1.19, -1.05); s9Lamp.group.rotation.y = Math.PI;
+    const s9Book = createNotebook(1.06); s9Book.position.set(0.06, 1.19, -0.78); s9Book.rotation.y = 0.08;
+    s9.scene.add(s9Win, s9Desk, s9Lamp.group, s9Book);
+    for (let i = 0; i < 6; i++) {
+      const c = createCoin(0.24, 0.078); c.position.set(0.84, 1.24 + i * 0.082, -1.10); s9.scene.add(c);
+    }
+    for (let i = 0; i < 2; i++) {
+      const c = createCoin(0.24, 0.078); c.position.set(1.30, 1.24 + i * 0.082, -0.92); s9.scene.add(c);
+    }
+
+    // ── Karaoke Captions ─────────────────────────────────────────────────────
+    const captionChunks = [];
+    for (const sc of sceneMeta) {
+      const offset = sc.vo_start_global;
+      let cur = [], len = 0;
+      for (const w of sc.words) {
+        const tok = w.text.trim();
+        if (!tok) continue;
+        if (cur.length && (cur.length >= 4 || len + tok.length + 1 > 22)) {
+          captionChunks.push({ words: cur, start: cur[0].start, end: cur[cur.length - 1].end });
+          cur = []; len = 0;
+        }
+        cur.push({ text: tok, start: offset + w.start, end: offset + w.end });
+        len += tok.length + (cur.length > 1 ? 1 : 0);
+        if (/[.?!:]$/.test(tok)) {
+          captionChunks.push({ words: cur, start: cur[0].start, end: cur[cur.length - 1].end });
+          cur = []; len = 0;
+        }
+      }
+      if (cur.length) captionChunks.push({ words: cur, start: cur[0].start, end: cur[cur.length - 1].end });
+    }
+    for (let i = 0; i < captionChunks.length; i++) {
+      const ch = captionChunks[i];
+      if (i + 1 < captionChunks.length) {
+        const gap = captionChunks[i + 1].start - ch.end;
+        ch.end = gap < 0.34 ? captionChunks[i + 1].start : ch.end + 0.16;
+      } else { ch.end += 0.35; }
+    }
+
+    const captionEl = document.getElementById('caption');
+    const hookPill = document.getElementById('hook-pill');
+    const whipVeil = document.getElementById('whip-veil');
+    const blackout = document.getElementById('blackout');
+    const splitLine = document.getElementById('split-line');
+    const splitDimL = document.getElementById('split-dim-l');
+    const splitDimR = document.getElementById('split-dim-r');
+    const s5Labels = document.getElementById('s5-labels');
+    const s8Labels = document.getElementById('s8-labels');
+    const badgeCenter = document.getElementById('badge-center');
+    const badgeSub = document.getElementById('badge-sub');
+    const badgeLeft = document.getElementById('badge-left');
+    const badgeRight = document.getElementById('badge-right');
+    const progressFill = document.getElementById('progress-fill');
+
+    function showBadge(el, t, start, end, text = null, cls = null) {
+      if (text !== null) el.textContent = text;
+      if (cls !== null) el.className = `callout ${cls}`;
+      const aIn = smoothstep(start, start + 0.18, t);
+      const aOut = 1 - smoothstep(end - 0.18, end, t);
+      const a = aIn * aOut;
+      el.style.opacity = a.toFixed(3);
+      const sc = lerp(0.82, 1.0, easeOutBack(aIn, 1.55));
+      el.style.transform = `translateX(-50%) scale(${sc.toFixed(3)})`;
+    }
+
+    function updateCaptions(t) {
+      let active = null;
+      for (const ch of captionChunks) {
+        if (t >= ch.start && t < ch.end) { active = ch; break; }
+      }
+      if (!active) { captionEl.innerHTML = ''; return; }
+      const pop = easeOutBack(clamp((t - active.start) / 0.10), 1.35);
+      captionEl.style.transform = `scale(${lerp(0.93, 1.0, pop).toFixed(3)})`;
+      captionEl.innerHTML = active.words.map(w => {
+        const isCurr = t >= w.start && t <= w.end + 0.06;
+        const isSpoken = t > w.end + 0.06;
+        const cls = isCurr ? 'active' : isSpoken ? 'spoken' : 'upcoming';
+        const p = isCurr ? easeOutCubic(clamp((t - w.start) / 0.08)) : 0;
+        const sc = isCurr ? 1.0 + 0.10 * Math.sin(p * Math.PI * 0.5) : 1.0;
+        return `<span class="word ${cls}" style="transform:scale(${sc.toFixed(3)})">${w.text}</span>`;
+      }).join(' ');
+    }
+
+    function renderAt(t) {
+      let sIdx = 0;
+      for (let i = 0; i < 9; i++) { if (t >= CUTS[i]) sIdx = i; }
+      const sStart = CUTS[sIdx];
+      const sEnd = CUTS[sIdx + 1];
+      const sDur = Math.max(0.1, sEnd - sStart);
+      const u = clamp((t - sStart) / sDur);
+
+      progressFill.style.width = `${(clamp(t / TOTAL) * 100).toFixed(2)}%`;
+
+      // Reset dynamic overlays
+      s5Labels.style.opacity = '0';
+      s8Labels.style.opacity = '0';
+      splitLine.style.opacity = '0';
+      splitDimL.style.opacity = '0';
+      splitDimR.style.opacity = '0';
+      badgeCenter.style.opacity = '0';
+      badgeSub.style.opacity = '0';
+      badgeLeft.style.opacity = '0';
+      badgeRight.style.opacity = '0';
+
+      renderer.setScissorTest(false);
+      renderer.setViewport(0, 0, W, H);
+
+      if (sIdx === 0) {
+        // Scene 1: Cut closer right on "ten-thousand-dollar raise" + gold envelope pulse!
+        poseCharacter(s1Char, 'desk_calm', t, 1);
+        s1Specks.update(t);
+        s1Lamp.light.intensity = 10.6 + Math.sin(t * 4.8) * 0.25;
+        const punch = smoothstep(BEATS.s1_raise - 0.15, BEATS.s1_raise + 0.35, t);
+        s1EnvGlow.scale.setScalar(lerp(0.55, 1.55, punch) * (1 + Math.sin(t * 5) * 0.06));
+        s1EnvGlow.material.opacity = lerp(0.18, 0.92, punch);
+        applyCameraMove(s1.camera, { pos: [2.5, 2.8, 5.15], look: [0.1, 1.55, -1.25] }, { pos: [1.55, 2.4, 3.7], look: [0.22, 1.48, -1.05] }, punch * 0.72 + u * 0.28);
+        renderer.render(s1.scene, s1.camera);
+        showBadge(badgeCenter, t, BEATS.s1_raise - 0.05, sEnd - 0.15, '+$10,000 RAISE', 'gold');
+        badgeCenter.style.top = '330px';
+      } else if (sIdx === 1) {
+        // Scene 2: 2 camera shots! SUV lights up ON "brand-new SUV", payment badge pops ON "monthly payment"!
+        poseCharacter(s2Char, 'proud', t, 2);
+        const lit = smoothstep(BEATS.s2_suv - 0.12, BEATS.s2_suv + 0.22, t);
+        s2HeadGlowL.material.opacity = lerp(0.08, 0.95, lit);
+        s2HeadGlowR.material.opacity = lerp(0.08, 0.95, lit);
+        const shotB = t >= BEATS.s2_pay - 0.55;
+        if (!shotB) {
+          applyCameraMove(s2.camera, { pos: [6.8, 2.6, 8.8], look: [0.25, 1.25, -0.35] }, { pos: [4.5, 2.1, 7.2], look: [0.05, 1.22, -0.25] }, u * 1.4);
+        } else {
+          const lu = clamp((t - (BEATS.s2_pay - 0.55)) / Math.max(0.5, sEnd - (BEATS.s2_pay - 0.55)));
+          applyCameraMove(s2.camera, { pos: [3.2, 2.0, 5.2], look: [0.75, 1.38, 0.35] }, { pos: [2.75, 1.95, 4.65], look: [0.95, 1.42, 0.45] }, lu);
+        }
+        renderer.render(s2.scene, s2.camera);
+        showBadge(badgeCenter, t, BEATS.s2_pay - 0.15, sEnd - 0.1, '$780 / MO', 'warn');
+        badgeCenter.style.top = '275px';
+      } else if (sIdx === 2) {
+        // Scene 3: Pauses by old sedan, walks calmly toward warm porch right on "went home"!
+        const walkStart = BEATS.s3_home - 0.35;
+        const isWalking = t >= walkStart;
+        const wu = clamp((t - walkStart) / Math.max(0.5, sEnd - walkStart));
+        if (isWalking) {
+          poseCharacter(s3Char, 'walk', t, 3);
+          s3Char.root.position.set(lerp(0.95, 1.0, wu), 0, lerp(3.2, 0.1, easeInOutCubic(wu)));
+          s3Char.root.rotation.y = Math.PI + 0.08;
+        } else {
+          poseCharacter(s3Char, 'idle', t, 3);
+          s3Char.root.position.set(0.95, 0, 3.2);
+          s3Char.root.rotation.y = -0.85;
+        }
+        if (t < BEATS.s3_home - 0.2) {
+          applyCameraMove(s3.camera, { pos: [-4.6, 2.4, 8.2], look: [-0.4, 1.35, 0.6] }, { pos: [-3.4, 2.3, 7.6], look: [-0.25, 1.35, 0.5] }, u * 1.5);
+        } else {
+          applyCameraMove(s3.camera, { pos: [3.2, 3.0, 10.6], look: [0.0, 1.8, -1.2] }, { pos: [2.1, 2.6, 8.6], look: [0.25, 1.85, -1.6] }, wu);
+        }
+        renderer.render(s3.scene, s3.camera);
+        showBadge(badgeCenter, t, BEATS.s3_sedan - 0.15, BEATS.s3_home + 0.2, '$0 / MO · PAID OFF', 'gold');
+        badgeCenter.style.top = '280px';
+      } else if (sIdx === 3) {
+        // Scene 4: 100% word-locked coin drops!
+        // Left 2 coins drop right on "Two thousand"
+        s4LeftCoins.forEach((c, i) => {
+          const dt = BEATS.s4_two + i * 0.24;
+          const p = clamp((t - dt) / 0.30);
+          c.visible = t >= dt;
+          c.position.y = lerp(2.55, 1.24 + i * 0.088, easeOutBounce(p));
+        });
+        // Right 8 coins drop right on "eight thousand" -> "savings" -> "investments"
+        const rSpan = Math.max(1.8, (BEATS.s4_savings + 0.8) - BEATS.s4_eight);
+        s4RightCoins.forEach((c, i) => {
+          const dt = BEATS.s4_eight + (i / 8) * rSpan;
+          const p = clamp((t - dt) / 0.28);
+          c.visible = t >= dt;
+          c.position.y = lerp(2.9, 1.24 + i * 0.088, easeOutBounce(p));
+        });
+        s4Lamp.light.intensity = 11.2 + Math.sin(t * 4.5) * 0.22;
+        const focusRight = smoothstep(BEATS.s4_eight - 0.25, BEATS.s4_eight + 0.4, t);
+        applyCameraMove(s4.camera, { pos: [-1.85, 2.75, 3.25], look: [-0.25, 1.45, -1.0] }, { pos: [0.85, 2.6, 3.05], look: [0.18, 1.54, -1.08] }, focusRight);
+        renderer.render(s4.scene, s4.camera);
+        showBadge(badgeLeft, t, BEATS.s4_two, sEnd - 0.15);
+        showBadge(badgeRight, t, BEATS.s4_eight, sEnd - 0.15);
+      } else if (sIdx === 4) {
+        // Scene 5: Rising "New Normal" Floor synced right to "raise" -> "floor" -> "normal"
+        s5Labels.style.opacity = `${(smoothstep(0.04, 0.16, u) * (1 - smoothstep(0.92, 0.99, u))).toFixed(3)}`;
+        const incP = easeInOutCubic(clamp((t - (BEATS.s5_raise - 0.25)) / 1.15));
+        const expP = easeInOutCubic(clamp((t - (BEATS.s5_raise + 0.75)) / 1.35));
+        const flrP = easeInOutCubic(clamp((t - (BEATS.s5_floor - 0.45)) / 1.45));
+        const incH = lerp(0.8, 3.6, incP); s5IncBar.scale.set(1, incH, 1); s5IncBar.position.y = 0.2 + incH / 2;
+        const expH = lerp(0.8, 3.55, expP); s5ExpBar.scale.set(1, expH, 1); s5ExpBar.position.y = 0.2 + expH / 2;
+        const py = lerp(0.65, 2.75, flrP); s5Platform.position.y = py;
+
+        poseCharacter(s5Char, 'idle', t, 5);
+        let lookY = 0;
+        if (t < BEATS.s5_floor - 0.4) lookY = lerp(0, -0.45, incP);
+        else if (t < BEATS.s5_normal) lookY = lerp(-0.45, 0.45, expP);
+        else lookY = lerp(0.45, 0.0, flrP);
+        s5Char.headPivot.rotation.y = lookY;
+        s5Char.headPivot.rotation.x = lerp(0.05, -0.10, flrP);
+
+        const bgCol = new THREE.Color(0x0b0e15).lerp(new THREE.Color(0x1f180e), easeInOutCubic(u) * 0.85);
+        s5.scene.background = bgCol; s5.scene.fog.color = bgCol;
+        const gs = 14.5 * (1 + u * 0.14 + Math.sin(t * 2.1) * 0.03);
+        s5Glow.scale.set(gs, gs, 1); s5Glow.position.y = lerp(4.2, 5.8, flrP);
+        s5TopLight.intensity = 22 + flrP * 22; s5CharRim.position.set(0, py + 2.5, 2.2);
+        applyCameraMove(s5.camera, { pos: [0.65, 2.55, 7.6], look: [0, 1.85, -0.8] }, { pos: [-0.45, 4.15, 7.9], look: [0, 3.65, -0.9] }, u);
+        renderer.render(s5.scene, s5.camera);
+        showBadge(badgeCenter, t, BEATS.s5_floor - 0.1, sEnd - 0.15, 'NEW NORMAL', 'gold');
+        badgeCenter.style.top = '155px';
+      } else if (sIdx === 5) {
+        // Scene 6: Rain + red-flushed stressed face + tight dramatic punch-in right on "The payment didn't."
+        poseCharacter(s6Char, 'desk_stressed', t, 6);
+        s6Rain.update(t);
+        s6Lamp.light.intensity = 8.6 + Math.sin(t * 6.5) * 0.35;
+        const punch = smoothstep(BEATS.s6_payment - 0.25, BEATS.s6_payment + 0.3, t);
+        const stressAmt = clamp(0.50 + punch * 0.50 + Math.sin(t * 5.2) * 0.06);
+        s6HeadMesh.material.color.setHex(0xf1c79c).lerp(new THREE.Color(0xd85a4b), stressAmt * 0.65);
+        s6HeadMesh.material.emissive.setHex(0x8c1d14);
+        s6HeadMesh.material.emissiveIntensity = stressAmt * 0.28;
+        cheekMat.opacity = 0.30 + stressAmt * 0.44;
+        s6StressLight.intensity = 2.6 + stressAmt * 4.4;
+        s6StressGlow.material.opacity = 0.16 + stressAmt * 0.34;
+        s6Char.headPivot.rotation.z += Math.sin(t * 7.0) * 0.018 * stressAmt;
+        applyCameraMove(s6.camera, { pos: [2.1, 2.7, 4.8], look: [-0.05, 1.55, -1.35] }, { pos: [0.95, 2.25, 3.25], look: [-0.15, 1.58, -1.55] }, punch * 0.7 + u * 0.3);
+        renderer.render(s6.scene, s6.camera);
+        showBadge(badgeSub, t, BEATS.s6_payment - 0.12, sEnd - 0.1, 'PAYMENT STILL DUE', 'warn');
+        badgeSub.style.top = '280px';
+      } else if (sIdx === 6) {
+        // Scene 7: Cozy orbital camera + moonlit window + subtle freedom callout
+        poseCharacter(s7Char, 'sit_mug', t, 7);
+        s7Steam.update(t);
+        const angle = lerp(-0.52, 0.44, easeInOutCubic(u));
+        const rad = lerp(5.9, 5.0, u);
+        s7.camera.position.set(0.32 + Math.sin(angle) * rad, 2.25, -0.92 + Math.cos(angle) * rad);
+        s7.camera.lookAt(0.22, 1.65, -0.95);
+        renderer.render(s7.scene, s7.camera);
+        showBadge(badgeCenter, t, BEATS.s7_months - 0.1, sEnd - 0.12, 'TIME > THINGS', 'gold');
+        badgeCenter.style.top = '275px';
+      } else if (sIdx === 7) {
+        // Scene 8: Dual-viewport 3D split-screen with dynamic spoken-word spotlighting!
+        splitLine.style.opacity = '1';
+        s8Labels.style.opacity = `${smoothstep(0.04, 0.18, u).toFixed(3)}`;
+        poseCharacter(s8LChar, 'desk_panic', t, 8);
+        poseCharacter(s8RChar, 'desk_happy', t, 9);
+        const fill = clamp((t - sStart) / 2.6);
+        s8RJar.coins.forEach((c, i) => {
+          const cp = clamp(fill * 7 - i);
+          c.visible = cp > 0;
+          c.scale.setScalar(easeOutBack(cp, 1.3));
+        });
+        // Spotlight left when talking about "One needed...", then spotlight right on "The other didn't."
+        const dimRightAmt = smoothstep(BEATS.s8_one - 0.15, BEATS.s8_one + 0.25, t) * (1 - smoothstep(BEATS.s8_other - 0.18, BEATS.s8_other + 0.15, t));
+        const dimLeftAmt = smoothstep(BEATS.s8_other - 0.18, BEATS.s8_other + 0.20, t);
+        splitDimR.style.opacity = dimRightAmt.toFixed(3);
+        splitDimL.style.opacity = dimLeftAmt.toFixed(3);
+
+        applyCameraMove(s8L.camera, { pos: [0.45, 2.75, 5.8], look: [0, 1.52, -1.2] }, { pos: [0.15, 2.55, 4.9], look: [0, 1.50, -1.25] }, u);
+        applyCameraMove(s8R.camera, { pos: [-0.45, 2.75, 5.8], look: [0, 1.52, -1.2] }, { pos: [-0.15, 2.55, 4.9], look: [0, 1.50, -1.25] }, u);
+        renderer.setScissorTest(true);
+        renderer.setViewport(0, 0, W / 2, H); renderer.setScissor(0, 0, W / 2, H); renderer.render(s8L.scene, s8L.camera);
+        renderer.setViewport(W / 2, 0, W / 2, H); renderer.setScissor(W / 2, 0, W / 2, H); renderer.render(s8R.scene, s8R.camera);
+        renderer.setScissorTest(false);
+      } else {
+        // Scene 9: Timeless hero closing shot echoing brand logo + crisp CTA
+        s9Lamp.light.intensity = 11.4 + Math.sin(t * 3.6) * 0.24;
+        applyCameraMove(s9.camera, { pos: [1.35, 2.55, 3.85], look: [0.18, 1.55, -0.95] }, { pos: [0.45, 2.65, 4.95], look: [0.18, 1.50, -1.0] }, u);
+        renderer.render(s9.scene, s9.camera);
+        showBadge(badgeCenter, t, BEATS.s9_gap - 0.12, BEATS.s9_save - 0.08, 'THE GAP > THE RAISE', 'gold');
+        badgeCenter.style.top = '275px';
+        showBadge(badgeSub, t, BEATS.s9_save - 0.08, TOTAL - 0.3, 'SAVE FOR PAYDAY', 'gold');
+        badgeSub.style.top = '280px';
+      }
+
+      // Snappy whip-pan transition veil
+      const whip = whipPanAmount(t, CUTS.slice(1, 9), 0.16);
+      if (whip > 0.01) {
+        canvas.style.filter = `blur(${(whip * 9).toFixed(1)}px)`;
+        canvas.style.transform = `scale(${(1 + whip * 0.04).toFixed(3)})`;
+        whipVeil.style.opacity = (whip * 0.52).toFixed(3);
+      } else {
+        canvas.style.filter = 'none'; canvas.style.transform = 'none'; whipVeil.style.opacity = '0';
+      }
+
+      // Opening hook pill (stays cleanly out of the way of +$10,000)
+      const pillIn = smoothstep(0.04, 0.28, t);
+      const pillOut = 1 - smoothstep(BEATS.s1_raise - 0.18, BEATS.s1_raise + 0.08, t);
+      hookPill.style.opacity = (pillIn * pillOut).toFixed(3);
+      hookPill.style.transform = `translateX(-50%) translateY(${lerp(-16, 0, easeOutCubic(pillIn)).toFixed(1)}px)`;
+
+      // Clean fades
+      blackout.style.opacity = Math.max(1 - smoothstep(0, 0.32, t), smoothstep(TOTAL - 0.95, TOTAL - 0.04, t)).toFixed(3);
+      updateCaptions(t);
+    }
+
+    window.__DURATION = TOTAL;
+    window.__SAMPLE_TIMES = [
+      { name: '01_hook', t: 1.0 },
+      { name: '01b_raise_pop', t: BEATS.s1_raise + 0.35 },
+      { name: '02a_suv', t: BEATS.s2_suv + 0.35 },
+      { name: '02b_payment', t: BEATS.s2_pay + 0.25 },
+      { name: '03a_sedan', t: BEATS.s3_sedan + 0.25 },
+      { name: '04_coins', t: BEATS.s4_savings + 0.55 },
+      { name: '05_floor', t: BEATS.s5_normal + 0.25 },
+      { name: '06_stress', t: BEATS.s6_payment + 0.25 },
+      { name: '07_calm_mug', t: BEATS.s7_months + 0.45 },
+      { name: '08_split_left', t: BEATS.s8_one + 0.55 },
+      { name: '08_split_right', t: BEATS.s8_other + 0.45 },
+      { name: '09_hero_gap', t: BEATS.s9_gap + 0.45 },
+    ];
+    window.__seekTo = (t) => renderAt(clamp(t, 0, TOTAL));
+    renderAt(0.35);
+    window.__READY = true;
+  </script>
+</body>
+</html>

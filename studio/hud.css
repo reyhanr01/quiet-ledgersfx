@@ -1,0 +1,140 @@
+/* Quiet Ledger — Reusable Viral HUD Kit (inspired by @whatif.sim & @explained.in.3d) */
+
+/* 1. Timestamp Pill (e.g. "2:47 AM", "PAYDAY · 9:00 AM") */
+.ql-time-pill {
+  position: absolute;
+  top: 195px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 30px;
+  border-radius: 999px;
+  background: rgba(13, 14, 18, 0.90);
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  color: #f3efe6;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* 2. Tilted Dark Glass Notification Card (e.g. "BANK ALERT · -$780.00") */
+.ql-notif-card {
+  position: absolute;
+  top: 280px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  padding: 20px 38px;
+  border-radius: 24px;
+  background: rgba(16, 18, 26, 0.94);
+  border: 2.5px solid rgba(229, 190, 103, 0.40);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+  text-align: center;
+  min-width: 440px;
+  pointer-events: none;
+}
+.ql-notif-card.danger {
+  border-color: rgba(235, 92, 72, 0.58);
+}
+.ql-notif-label {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #9ba5b8;
+  margin-bottom: 6px;
+}
+.ql-notif-value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 56px;
+  font-weight: 900;
+  color: #f3efe6;
+  line-height: 1.05;
+}
+.ql-notif-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #e5be67;
+  box-shadow: 0 0 18px rgba(229, 190, 103, 0.85);
+}
+.ql-notif-card.danger .ql-notif-dot {
+  background: #eb5c48;
+  box-shadow: 0 0 18px rgba(235, 92, 72, 0.85);
+}
+
+/* 3. Live Game-Style ECG Heart Rate Meter (@explained.in.3d style) */
+.ql-ecg-pill {
+  position: absolute;
+  top: 170px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 32px;
+  border-radius: 999px;
+  background: rgba(14, 15, 20, 0.92);
+  border: 2.5px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+.ql-ecg-bpm {
+  font-size: 54px;
+  font-weight: 900;
+  color: #f3d268;
+  line-height: 1;
+}
+.ql-ecg-bpm span {
+  font-size: 22px;
+  color: #9aa3b2;
+  margin-left: 4px;
+}
+
+/* 4. Cream "Quiet Rule" Card (@explained.in.3d style) */
+.ql-rule-card {
+  position: absolute;
+  top: 235px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 22px 46px;
+  border-radius: 22px;
+  background: #f0e6d2;
+  border: 3px solid #c9b28a;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+  text-align: center;
+  pointer-events: none;
+}
+.ql-rule-kicker {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #9b3b2c;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.ql-rule-title {
+  font-size: 46px;
+  font-weight: 900;
+  color: #161412;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+
+/* 5. Active Word Highlight Box Caption Option */
+.ql-caption-box .word.active {
+  background: #e5be67;
+  color: #0d0c0b !important;
+  padding: 2px 14px;
+  border-radius: 12px;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+}
+.ql-caption-box .word.active.danger {
+  background: #df4d3b;
+  color: #fff8f5 !important;
+}

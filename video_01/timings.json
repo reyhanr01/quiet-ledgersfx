@@ -1,0 +1,1035 @@
+{
+  "total_duration": 69.41,
+  "scenes": [
+    {
+      "id": 1,
+      "image": "scene_01.jpg",
+      "motion": "zoom_in",
+      "audio": "C:\\Users\\tbnrr\\sightline\\quietledger\\video_01\\audio\\vo_01.mp3",
+      "vo_duration": 4.82,
+      "words": [
+        {
+          "text": "Two",
+          "start": 0.1,
+          "end": 0.35266600000000004
+        },
+        {
+          "text": "coworkers",
+          "start": 0.365958,
+          "end": 0.951083
+        },
+        {
+          "text": "got",
+          "start": 0.964375,
+          "end": 1.150541
+        },
+        {
+          "text": "the",
+          "start": 1.163833,
+          "end": 1.2436239999999998
+        },
+        {
+          "text": "exact",
+          "start": 1.256916,
+          "end": 1.722332
+        },
+        {
+          "text": "same",
+          "start": 1.735625,
+          "end": 2.028166
+        },
+        {
+          "text": "ten-thousand-dollar",
+          "start": 2.0415,
+          "end": 2.932458
+        },
+        {
+          "text": "raise",
+          "start": 2.94575,
+          "end": 3.2249999999999996
+        },
+        {
+          "text": "on",
+          "start": 3.238291,
+          "end": 3.3446659999999997
+        },
+        {
+          "text": "a",
+          "start": 3.357958,
+          "end": 3.397833
+        },
+        {
+          "text": "Friday",
+          "start": 3.411166,
+          "end": 3.836707
+        },
+        {
+          "text": "afternoon",
+          "start": 3.85,
+          "end": 4.421791
+        }
+      ],
+      "gold_words": [
+        "exact",
+        "raise",
+        "same",
+        "ten-thousand-dollar"
+      ],
+      "text": "Two coworkers got the exact same ten-thousand-dollar raise on a Friday afternoon.",
+      "clip_start_global": 0.0,
+      "vo_start_global": 0.25,
+      "clip_duration": 5.745
+    },
+    {
+      "id": 2,
+      "image": "scene_02.jpg",
+      "motion": "zoom_out",
+      "audio": "C:\\Users\\tbnrr\\sightline\\quietledger\\video_01\\audio\\vo_02.mp3",
+      "vo_duration": 7.34,
+      "words": [
+        {
+          "text": "By",
+          "start": 0.1,
+          "end": 0.299458
+        },
+        {
+          "text": "Monday",
+          "start": 0.31275,
+          "end": 0.618583
+        },
+        {
+          "text": "morning",
+          "start": 0.631916,
+          "end": 1.084041
+        },
+        {
+          "text": "the",
+          "start": 1.217041,
+          "end": 1.323416
+        },
+        {
+          "text": "first",
+          "start": 1.336708,
+          "end": 1.722333
+        },
+        {
+          "text": "one",
+          "start": 1.735625,
+          "end": 1.8685829999999999
+        },
+        {
+          "text": "drove",
+          "start": 1.881916,
+          "end": 2.227666
+        },
+        {
+          "text": "into",
+          "start": 2.240958,
+          "end": 2.400541
+        },
+        {
+          "text": "the",
+          "start": 2.413833,
+          "end": 2.533499
+        },
+        {
+          "text": "lot",
+          "start": 2.546791,
+          "end": 2.8925409999999996
+        },
+        {
+          "text": "in",
+          "start": 2.905833,
+          "end": 2.998916
+        },
+        {
+          "text": "a",
+          "start": 3.01225,
+          "end": 3.065458
+        },
+        {
+          "text": "brand-new",
+          "start": 3.078708,
+          "end": 3.5441239999999996
+        },
+        {
+          "text": "SUV",
+          "start": 3.557458,
+          "end": 4.209041
+        },
+        {
+          "text": "Same",
+          "start": 4.597875,
+          "end": 4.943625
+        },
+        {
+          "text": "commute",
+          "start": 4.956916,
+          "end": 5.369166
+        },
+        {
+          "text": "Different",
+          "start": 5.754791,
+          "end": 6.140416
+        },
+        {
+          "text": "monthly",
+          "start": 6.153708,
+          "end": 6.446249
+        },
+        {
+          "text": "payment",
+          "start": 6.459583,
+          "end": 6.951624000000001
+        }
+      ],
+      "gold_words": [
+        "brand-new",
+        "different",
+        "payment",
+        "suv"
+      ],
+      "text": "By Monday morning, the first one drove into the lot in a brand-new SUV. Same commute. Different monthly payment.",
+      "clip_start_global": 5.295,
+      "vo_start_global": 5.67,
+      "clip_duration": 8.389999999999999
+    },
+    {
+      "id": 3,
+      "image": "scene_03.jpg",
+      "motion": "pan_right",
+      "audio": "C:\\Users\\tbnrr\\sightline\\quietledger\\video_01\\audio\\vo_03.mp3",
+      "vo_duration": 5.78,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.1,
+          "end": 0.272875
+        },
+        {
+          "text": "second",
+          "start": 0.286166,
+          "end": 0.685082
+        },
+        {
+          "text": "one",
+          "start": 0.698416,
+          "end": 0.911166
+        },
+        {
+          "text": "kept",
+          "start": 0.924458,
+          "end": 1.177124
+        },
+        {
+          "text": "his",
+          "start": 1.190416,
+          "end": 1.349999
+        },
+        {
+          "text": "old",
+          "start": 1.363291,
+          "end": 1.576041
+        },
+        {
+          "text": "sedan",
+          "start": 1.589375,
+          "end": 2.134583
+        },
+        {
+          "text": "went",
+          "start": 2.480333,
+          "end": 2.626624
+        },
+        {
+          "text": "home",
+          "start": 2.639875,
+          "end": 2.998916
+        },
+        {
+          "text": "and",
+          "start": 3.357958,
+          "end": 3.437749
+        },
+        {
+          "text": "split",
+          "start": 3.451083,
+          "end": 3.770249
+        },
+        {
+          "text": "the",
+          "start": 3.7835,
+          "end": 3.876583
+        },
+        {
+          "text": "raise",
+          "start": 3.889875,
+          "end": 4.209041
+        },
+        {
+          "text": "before",
+          "start": 4.222333,
+          "end": 4.594666
+        },
+        {
+          "text": "he",
+          "start": 4.607958,
+          "end": 4.727624
+        },
+        {
+          "text": "ever",
+          "start": 4.740958,
+          "end": 4.913833
+        },
+        {
+          "text": "saw",
+          "start": 4.927125,
+          "end": 5.219666
+        },
+        {
+          "text": "it",
+          "start": 5.232958,
+          "end": 5.379249
+        }
+      ],
+      "gold_words": [
+        "kept",
+        "old",
+        "raise",
+        "split"
+      ],
+      "text": "The second one kept his old sedan, went home, and split the raise before he ever saw it.",
+      "clip_start_global": 13.235,
+      "vo_start_global": 13.61,
+      "clip_duration": 6.83
+    },
+    {
+      "id": 4,
+      "image": "scene_04.jpg",
+      "motion": "zoom_in",
+      "audio": "C:\\Users\\tbnrr\\sightline\\quietledger\\video_01\\audio\\vo_04.mp3",
+      "vo_duration": 8.88,
+      "words": [
+        {
+          "text": "Two",
+          "start": 0.1,
+          "end": 0.35266600000000004
+        },
+        {
+          "text": "thousand",
+          "start": 0.365958,
+          "end": 0.764874
+        },
+        {
+          "text": "for",
+          "start": 0.778208,
+          "end": 0.884583
+        },
+        {
+          "text": "life",
+          "start": 0.897875,
+          "end": 1.323416
+        },
+        {
+          "text": "Better",
+          "start": 1.71225,
+          "end": 2.031416
+        },
+        {
+          "text": "food",
+          "start": 2.044666,
+          "end": 2.377124
+        },
+        {
+          "text": "a",
+          "start": 2.789375,
+          "end": 2.82925
+        },
+        {
+          "text": "trip",
+          "start": 2.842541,
+          "end": 3.201582
+        },
+        {
+          "text": "breathing",
+          "start": 3.573916,
+          "end": 3.972832
+        },
+        {
+          "text": "room",
+          "start": 3.986166,
+          "end": 4.212249
+        },
+        {
+          "text": "The",
+          "start": 4.597875,
+          "end": 4.823958
+        },
+        {
+          "text": "other",
+          "start": 4.83725,
+          "end": 5.103208
+        },
+        {
+          "text": "eight",
+          "start": 5.129791,
+          "end": 5.276082
+        },
+        {
+          "text": "thousand",
+          "start": 5.289375,
+          "end": 5.741499999999999
+        },
+        {
+          "text": "quietly",
+          "start": 5.754791,
+          "end": 6.286707
+        },
+        {
+          "text": "vanished",
+          "start": 6.3,
+          "end": 6.792041
+        },
+        {
+          "text": "into",
+          "start": 6.805333,
+          "end": 6.964916
+        },
+        {
+          "text": "savings",
+          "start": 6.978208,
+          "end": 7.616499
+        },
+        {
+          "text": "and",
+          "start": 7.629791,
+          "end": 7.762749
+        },
+        {
+          "text": "investments",
+          "start": 7.776083,
+          "end": 8.494166
+        }
+      ],
+      "gold_words": [
+        "eight",
+        "investments",
+        "quietly",
+        "savings",
+        "thousand"
+      ],
+      "text": "Two thousand for life. Better food, a trip, breathing room. The other eight thousand quietly vanished into savings and investments.",
+      "clip_start_global": 19.615,
+      "vo_start_global": 19.99,
+      "clip_duration": 9.93
+    },
+    {
+      "id": 5,
+      "image": "scene_05.jpg",
+      "motion": "pan_up",
+      "audio": "C:\\Users\\tbnrr\\sightline\\quietledger\\video_01\\audio\\vo_05.mp3",
+      "vo_duration": 8.02,
+      "words": [
+        {
+          "text": "Here",
+          "start": 0.1,
+          "end": 0.326083
+        },
+        {
+          "text": "is",
+          "start": 0.339375,
+          "end": 0.432458
+        },
+        {
+          "text": "the",
+          "start": 0.44575,
+          "end": 0.525541
+        },
+        {
+          "text": "strange",
+          "start": 0.538833,
+          "end": 0.9776659999999999
+        },
+        {
+          "text": "part",
+          "start": 0.990958,
+          "end": 1.296791
+        },
+        {
+          "text": "nobody",
+          "start": 1.310125,
+          "end": 1.748958
+        },
+        {
+          "text": "warns",
+          "start": 1.76225,
+          "end": 2.134583
+        },
+        {
+          "text": "you",
+          "start": 2.147875,
+          "end": 2.240958
+        },
+        {
+          "text": "about",
+          "start": 2.25425,
+          "end": 2.613291
+        },
+        {
+          "text": "A",
+          "start": 3.002125,
+          "end": 3.188291
+        },
+        {
+          "text": "raise",
+          "start": 3.201583,
+          "end": 3.6004989999999997
+        },
+        {
+          "text": "does",
+          "start": 3.613833,
+          "end": 3.773416
+        },
+        {
+          "text": "not",
+          "start": 3.786708,
+          "end": 4.026083
+        },
+        {
+          "text": "make",
+          "start": 4.039375,
+          "end": 4.198957999999999
+        },
+        {
+          "text": "you",
+          "start": 4.21225,
+          "end": 4.345208
+        },
+        {
+          "text": "richer",
+          "start": 4.3585,
+          "end": 4.784041
+        },
+        {
+          "text": "It",
+          "start": 5.169666,
+          "end": 5.342541000000001
+        },
+        {
+          "text": "just",
+          "start": 5.355833,
+          "end": 5.621791
+        },
+        {
+          "text": "raises",
+          "start": 5.635125,
+          "end": 6.047375000000001
+        },
+        {
+          "text": "the",
+          "start": 6.060625,
+          "end": 6.153708
+        },
+        {
+          "text": "floor",
+          "start": 6.167041,
+          "end": 6.526082000000001
+        },
+        {
+          "text": "of",
+          "start": 6.539375,
+          "end": 6.632458
+        },
+        {
+          "text": "what",
+          "start": 6.64575,
+          "end": 6.778708
+        },
+        {
+          "text": "feels",
+          "start": 6.792041,
+          "end": 7.137791
+        },
+        {
+          "text": "normal",
+          "start": 7.151083,
+          "end": 7.616499
+        }
+      ],
+      "gold_words": [
+        "floor",
+        "normal",
+        "raises",
+        "richer"
+      ],
+      "text": "Here is the strange part nobody warns you about. A raise does not make you richer. It just raises the floor of what feels normal.",
+      "clip_start_global": 29.095,
+      "vo_start_global": 29.47,
+      "clip_duration": 9.069999999999999
+    },
+    {
+      "id": 6,
+      "image": "scene_06.jpg",
+      "motion": "zoom_in",
+      "audio": "C:\\Users\\tbnrr\\sightline\\quietledger\\video_01\\audio\\vo_06.mp3",
+      "vo_duration": 4.9,
+      "words": [
+        {
+          "text": "Six",
+          "start": 0.1,
+          "end": 0.525541
+        },
+        {
+          "text": "months",
+          "start": 0.538833,
+          "end": 0.818083
+        },
+        {
+          "text": "later",
+          "start": 0.831375,
+          "end": 1.190416
+        },
+        {
+          "text": "the",
+          "start": 1.456375,
+          "end": 1.536166
+        },
+        {
+          "text": "SUV",
+          "start": 1.549458,
+          "end": 2.094666
+        },
+        {
+          "text": "felt",
+          "start": 2.107958,
+          "end": 2.466999
+        },
+        {
+          "text": "ordinary",
+          "start": 2.480333,
+          "end": 2.998958
+        },
+        {
+          "text": "The",
+          "start": 3.38775,
+          "end": 3.573916
+        },
+        {
+          "text": "payment",
+          "start": 3.58725,
+          "end": 3.919708
+        },
+        {
+          "text": "did",
+          "start": 3.932958,
+          "end": 4.092541
+        },
+        {
+          "text": "not",
+          "start": 4.105833,
+          "end": 4.491458
+        }
+      ],
+      "gold_words": [
+        "ordinary",
+        "payment"
+      ],
+      "text": "Six months later, the SUV felt ordinary. The payment did not.",
+      "clip_start_global": 37.714999999999996,
+      "vo_start_global": 38.089999999999996,
+      "clip_duration": 5.95
+    },
+    {
+      "id": 7,
+      "image": "scene_07.jpg",
+      "motion": "zoom_out",
+      "audio": "C:\\Users\\tbnrr\\sightline\\quietledger\\video_01\\audio\\vo_07.mp3",
+      "vo_duration": 7.68,
+      "words": [
+        {
+          "text": "Meanwhile",
+          "start": 0.1,
+          "end": 0.844666
+        },
+        {
+          "text": "the",
+          "start": 0.911166,
+          "end": 1.017541
+        },
+        {
+          "text": "quiet",
+          "start": 1.030833,
+          "end": 1.389874
+        },
+        {
+          "text": "coworker",
+          "start": 1.403208,
+          "end": 2.014916
+        },
+        {
+          "text": "bought",
+          "start": 2.028208,
+          "end": 2.240958
+        },
+        {
+          "text": "something",
+          "start": 2.25425,
+          "end": 2.5999999999999996
+        },
+        {
+          "text": "you",
+          "start": 2.613291,
+          "end": 2.706374
+        },
+        {
+          "text": "cannot",
+          "start": 2.719666,
+          "end": 3.118582
+        },
+        {
+          "text": "park",
+          "start": 3.131916,
+          "end": 3.490957
+        },
+        {
+          "text": "in",
+          "start": 3.50425,
+          "end": 3.584041
+        },
+        {
+          "text": "a",
+          "start": 3.597333,
+          "end": 3.6372079999999998
+        },
+        {
+          "text": "driveway",
+          "start": 3.650541,
+          "end": 4.235666
+        },
+        {
+          "text": "Months",
+          "start": 4.624458,
+          "end": 4.9702079999999995
+        },
+        {
+          "text": "of",
+          "start": 4.9835,
+          "end": 5.063291
+        },
+        {
+          "text": "his",
+          "start": 5.076583,
+          "end": 5.249458000000001
+        },
+        {
+          "text": "own",
+          "start": 5.26275,
+          "end": 5.475499999999999
+        },
+        {
+          "text": "life",
+          "start": 5.488833,
+          "end": 5.781374
+        },
+        {
+          "text": "where",
+          "start": 5.794666,
+          "end": 5.901041
+        },
+        {
+          "text": "he",
+          "start": 5.914375,
+          "end": 6.007458
+        },
+        {
+          "text": "did",
+          "start": 6.02075,
+          "end": 6.2202079999999995
+        },
+        {
+          "text": "not",
+          "start": 6.2335,
+          "end": 6.472875
+        },
+        {
+          "text": "have",
+          "start": 6.486166,
+          "end": 6.712249
+        },
+        {
+          "text": "to",
+          "start": 6.725541,
+          "end": 6.805332
+        },
+        {
+          "text": "panic",
+          "start": 6.818625,
+          "end": 7.284041
+        }
+      ],
+      "gold_words": [
+        "life",
+        "months",
+        "own",
+        "panic"
+      ],
+      "text": "Meanwhile, the quiet coworker bought something you cannot park in a driveway. Months of his own life where he did not have to panic.",
+      "clip_start_global": 43.214999999999996,
+      "vo_start_global": 43.589999999999996,
+      "clip_duration": 8.729999999999999
+    },
+    {
+      "id": 8,
+      "image": "scene_08.jpg",
+      "motion": "zoom_in",
+      "audio": "C:\\Users\\tbnrr\\sightline\\quietledger\\video_01\\audio\\vo_08.mp3",
+      "vo_duration": 7.97,
+      "words": [
+        {
+          "text": "Five",
+          "start": 0.1,
+          "end": 0.41916600000000004
+        },
+        {
+          "text": "years",
+          "start": 0.432458,
+          "end": 0.671833
+        },
+        {
+          "text": "later",
+          "start": 0.685125,
+          "end": 1.057458
+        },
+        {
+          "text": "they",
+          "start": 1.35,
+          "end": 1.4430830000000001
+        },
+        {
+          "text": "earned",
+          "start": 1.456375,
+          "end": 1.6957499999999999
+        },
+        {
+          "text": "the",
+          "start": 1.709041,
+          "end": 1.775541
+        },
+        {
+          "text": "exact",
+          "start": 1.788833,
+          "end": 2.2941659999999997
+        },
+        {
+          "text": "same",
+          "start": 2.307458,
+          "end": 2.533541
+        },
+        {
+          "text": "salary",
+          "start": 2.546791,
+          "end": 3.0787069999999996
+        },
+        {
+          "text": "One",
+          "start": 3.467541,
+          "end": 3.7867070000000003
+        },
+        {
+          "text": "needed",
+          "start": 3.8,
+          "end": 4.14575
+        },
+        {
+          "text": "next",
+          "start": 4.159041,
+          "end": 4.451582
+        },
+        {
+          "text": "Friday's",
+          "start": 4.464875,
+          "end": 4.917
+        },
+        {
+          "text": "paycheck",
+          "start": 4.930333,
+          "end": 5.462249
+        },
+        {
+          "text": "to",
+          "start": 5.475541,
+          "end": 5.555332
+        },
+        {
+          "text": "survive",
+          "start": 5.568625,
+          "end": 6.167041
+        },
+        {
+          "text": "The",
+          "start": 6.552666,
+          "end": 6.792041
+        },
+        {
+          "text": "other",
+          "start": 6.805333,
+          "end": 7.018083
+        },
+        {
+          "text": "did",
+          "start": 7.031375,
+          "end": 7.20425
+        },
+        {
+          "text": "not",
+          "start": 7.217541,
+          "end": 7.576582
+        }
+      ],
+      "gold_words": [
+        "other",
+        "salary",
+        "same",
+        "survive"
+      ],
+      "text": "Five years later, they earned the exact same salary. One needed next Friday's paycheck to survive. The other did not.",
+      "clip_start_global": 51.495,
+      "vo_start_global": 51.87,
+      "clip_duration": 9.019999999999998
+    },
+    {
+      "id": 9,
+      "image": "scene_09.jpg",
+      "motion": "zoom_out",
+      "audio": "C:\\Users\\tbnrr\\sightline\\quietledger\\video_01\\audio\\vo_09.mp3",
+      "vo_duration": 7.37,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.1,
+          "end": 0.272875
+        },
+        {
+          "text": "raise",
+          "start": 0.286166,
+          "end": 0.645207
+        },
+        {
+          "text": "was",
+          "start": 0.6585,
+          "end": 0.818083
+        },
+        {
+          "text": "never",
+          "start": 0.831375,
+          "end": 1.084041
+        },
+        {
+          "text": "the",
+          "start": 1.097333,
+          "end": 1.1771239999999998
+        },
+        {
+          "text": "test",
+          "start": 1.190416,
+          "end": 1.642541
+        },
+        {
+          "text": "The",
+          "start": 2.031375,
+          "end": 2.217541
+        },
+        {
+          "text": "gap",
+          "start": 2.230833,
+          "end": 2.483499
+        },
+        {
+          "text": "between",
+          "start": 2.496791,
+          "end": 2.855832
+        },
+        {
+          "text": "what",
+          "start": 2.869166,
+          "end": 3.015457
+        },
+        {
+          "text": "you",
+          "start": 3.028708,
+          "end": 3.148374
+        },
+        {
+          "text": "earn",
+          "start": 3.161708,
+          "end": 3.480874
+        },
+        {
+          "text": "and",
+          "start": 3.613833,
+          "end": 3.733499
+        },
+        {
+          "text": "what",
+          "start": 3.746791,
+          "end": 3.919666
+        },
+        {
+          "text": "you",
+          "start": 3.932958,
+          "end": 4.052624
+        },
+        {
+          "text": "keep",
+          "start": 4.065958,
+          "end": 4.345208
+        },
+        {
+          "text": "is",
+          "start": 4.3585,
+          "end": 4.6377500000000005
+        },
+        {
+          "text": "Save",
+          "start": 5.023416,
+          "end": 5.395749
+        },
+        {
+          "text": "this",
+          "start": 5.409041,
+          "end": 5.568624
+        },
+        {
+          "text": "before",
+          "start": 5.581916,
+          "end": 5.9808319999999995
+        },
+        {
+          "text": "your",
+          "start": 5.994166,
+          "end": 6.100541
+        },
+        {
+          "text": "next",
+          "start": 6.113833,
+          "end": 6.379791
+        },
+        {
+          "text": "paycheck",
+          "start": 6.393083,
+          "end": 6.9782079999999995
+        }
+      ],
+      "gold_words": [
+        "earn",
+        "gap",
+        "keep",
+        "save"
+      ],
+      "text": "The raise was never the test. The gap between what you earn and what you keep is. Save this before your next paycheck.",
+      "clip_start_global": 60.065,
+      "vo_start_global": 60.44,
+      "clip_duration": 9.345
+    }
+  ]
+}

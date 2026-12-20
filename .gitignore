@@ -1,0 +1,42 @@
+# Dependencies & environments
+studio/node_modules/
+studio/kokoro_venv/
+studio/kokoro_models/
+**/__pycache__/
+*.pyc
+
+# Large binaries & model weights
+*.onnx
+*.bin
+*.pt
+*.safetensors
+
+# Generated audio & video renders (regenerated locally by pipeline)
+*.mp4
+*.mov
+*.webm
+*.m4a
+*.mp3
+*.wav
+video_01/clips/
+video_01/audio/
+video_01_v2/audio/
+video_01_v3/audio/
+video_01_v2/voice_samples/
+**/verify/
+studio/sounds/
+
+# Keep brand logo & small showcase stills for README
+!brand/logo.jpg
+!video_01_v3/renders/video_01_v3_cover.jpg
+!studio/rig_test/stills/*.jpg
+video_01/scenes/
+video_01_3d/stills/
+video_01_v2/stills/
+video_01_v3/stills/
+
+# OS / Editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

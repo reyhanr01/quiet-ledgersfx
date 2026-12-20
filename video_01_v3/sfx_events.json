@@ -1,0 +1,232 @@
+[
+  {
+    "t": 0.06,
+    "file": "lamp_click.wav",
+    "vol": 0.34
+  },
+  {
+    "t": 1.88,
+    "file": "impact_sub.wav",
+    "vol": 0.28
+  },
+  {
+    "t": 1.88,
+    "file": "ding_gold_mid.wav",
+    "vol": 0.22
+  },
+  {
+    "t": 7.478,
+    "file": "whoosh_fast.wav",
+    "vol": 0.32
+  },
+  {
+    "t": 13.708,
+    "file": "impact_sub.wav",
+    "vol": 0.28
+  },
+  {
+    "t": 13.708,
+    "file": "ding_warn.wav",
+    "vol": 0.24
+  },
+  {
+    "t": 14.612,
+    "file": "whoosh_fast.wav",
+    "vol": 0.32
+  },
+  {
+    "t": 16.162,
+    "file": "ding_gold_low.wav",
+    "vol": 0.2
+  },
+  {
+    "t": 16.942,
+    "file": "step_soft.wav",
+    "vol": 0.18
+  },
+  {
+    "t": 17.342,
+    "file": "step_soft.wav",
+    "vol": 0.18
+  },
+  {
+    "t": 17.742,
+    "file": "step_soft.wav",
+    "vol": 0.18
+  },
+  {
+    "t": 18.142,
+    "file": "step_soft.wav",
+    "vol": 0.18
+  },
+  {
+    "t": 20.028,
+    "file": "whoosh_fast.wav",
+    "vol": 0.32
+  },
+  {
+    "t": 20.218,
+    "file": "coin_clink_1.wav",
+    "vol": 0.28
+  },
+  {
+    "t": 20.398,
+    "file": "coin_clink_2.wav",
+    "vol": 0.26
+  },
+  {
+    "t": 21.258,
+    "file": "coin_clink_1.wav",
+    "vol": 0.25
+  },
+  {
+    "t": 21.747,
+    "file": "coin_clink_2.wav",
+    "vol": 0.25
+  },
+  {
+    "t": 22.236,
+    "file": "coin_clink_3.wav",
+    "vol": 0.25
+  },
+  {
+    "t": 22.724,
+    "file": "coin_clink_1.wav",
+    "vol": 0.25
+  },
+  {
+    "t": 23.213,
+    "file": "coin_clink_2.wav",
+    "vol": 0.25
+  },
+  {
+    "t": 23.702,
+    "file": "coin_clink_3.wav",
+    "vol": 0.25
+  },
+  {
+    "t": 24.191,
+    "file": "coin_clink_1.wav",
+    "vol": 0.25
+  },
+  {
+    "t": 24.679,
+    "file": "coin_clink_2.wav",
+    "vol": 0.25
+  },
+  {
+    "t": 25.268,
+    "file": "riser_short.wav",
+    "vol": 0.22
+  },
+  {
+    "t": 25.818,
+    "file": "impact_sub.wav",
+    "vol": 0.32
+  },
+  {
+    "t": 25.818,
+    "file": "ding_gold_hi.wav",
+    "vol": 0.26
+  },
+  {
+    "t": 28.116,
+    "file": "whoosh_fast.wav",
+    "vol": 0.32
+  },
+  {
+    "t": 33.766,
+    "file": "impact_sub.wav",
+    "vol": 0.26
+  },
+  {
+    "t": 33.766,
+    "file": "ding_gold_mid.wav",
+    "vol": 0.2
+  },
+  {
+    "t": 35.582,
+    "file": "whoosh_fast.wav",
+    "vol": 0.32
+  },
+  {
+    "t": 36.122,
+    "file": "paper_rustle.wav",
+    "vol": 0.24
+  },
+  {
+    "t": 38.632,
+    "file": "impact_sub.wav",
+    "vol": 0.3
+  },
+  {
+    "t": 38.632,
+    "file": "ding_warn.wav",
+    "vol": 0.24
+  },
+  {
+    "t": 41.297,
+    "file": "whoosh_fast.wav",
+    "vol": 0.32
+  },
+  {
+    "t": 44.047,
+    "file": "ding_gold_low.wav",
+    "vol": 0.18
+  },
+  {
+    "t": 45.147,
+    "file": "ding_gold_mid.wav",
+    "vol": 0.18
+  },
+  {
+    "t": 46.187,
+    "file": "ding_gold_hi.wav",
+    "vol": 0.2
+  },
+  {
+    "t": 47.2,
+    "file": "whoosh_fast.wav",
+    "vol": 0.32
+  },
+  {
+    "t": 50.59,
+    "file": "ding_warn.wav",
+    "vol": 0.18
+  },
+  {
+    "t": 53.5,
+    "file": "riser_short.wav",
+    "vol": 0.2
+  },
+  {
+    "t": 54.05,
+    "file": "impact_sub.wav",
+    "vol": 0.3
+  },
+  {
+    "t": 54.05,
+    "file": "ding_gold_hi.wav",
+    "vol": 0.24
+  },
+  {
+    "t": 56.594,
+    "file": "whoosh_fast.wav",
+    "vol": 0.32
+  },
+  {
+    "t": 58.824,
+    "file": "impact_sub.wav",
+    "vol": 0.28
+  },
+  {
+    "t": 58.824,
+    "file": "ding_gold_hi.wav",
+    "vol": 0.24
+  },
+  {
+    "t": 61.144,
+    "file": "ding_gold_mid.wav",
+    "vol": 0.22
+  }
+]

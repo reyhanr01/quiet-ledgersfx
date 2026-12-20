@@ -1,0 +1,919 @@
+{
+  "voice": "warm_storyteller",
+  "speed": 1.15,
+  "total_duration": 63.98574999999999,
+  "scenes": [
+    {
+      "id": 1,
+      "image": "",
+      "audio": "c:\\Users\\tbnrr\\sightline\\quietledger\\video_01_v3\\audio\\vo_01.wav",
+      "vo_duration": 7.187833333333334,
+      "words": [
+        {
+          "text": "Two",
+          "start": 0.0,
+          "end": 0.12
+        },
+        {
+          "text": "coworkers",
+          "start": 0.12,
+          "end": 0.3
+        },
+        {
+          "text": "got",
+          "start": 0.6,
+          "end": 0.96
+        },
+        {
+          "text": "the",
+          "start": 0.96,
+          "end": 1.12
+        },
+        {
+          "text": "exact",
+          "start": 1.12,
+          "end": 1.32
+        },
+        {
+          "text": "same",
+          "start": 1.32,
+          "end": 1.74
+        },
+        {
+          "text": "ten-thousand-dollar",
+          "start": 1.74,
+          "end": 3.1446770833333337
+        },
+        {
+          "text": "raise",
+          "start": 2.52,
+          "end": 3.14
+        },
+        {
+          "text": "on",
+          "start": 3.14,
+          "end": 3.44
+        },
+        {
+          "text": "a",
+          "start": 3.44,
+          "end": 3.5
+        },
+        {
+          "text": "Friday.",
+          "start": 3.5,
+          "end": 3.7
+        },
+        {
+          "text": "Same",
+          "start": 4.76,
+          "end": 4.76
+        },
+        {
+          "text": "job.",
+          "start": 4.76,
+          "end": 5.06
+        },
+        {
+          "text": "Completely",
+          "start": 5.58,
+          "end": 5.98
+        },
+        {
+          "text": "different",
+          "start": 5.98,
+          "end": 6.42
+        },
+        {
+          "text": "futures.",
+          "start": 6.42,
+          "end": 6.76
+        }
+      ],
+      "gold_words": [],
+      "text": "Two coworkers got the exact same ten-thousand-dollar raise on a Friday. Same job. Completely different futures.",
+      "clip_start_global": 0.0,
+      "vo_start_global": 0.14,
+      "clip_duration": 7.737833333333334
+    },
+    {
+      "id": 2,
+      "image": "",
+      "audio": "c:\\Users\\tbnrr\\sightline\\quietledger\\video_01_v3\\audio\\vo_02.wav",
+      "vo_duration": 6.7941666666666665,
+      "words": [
+        {
+          "text": "Monday",
+          "start": 0.0,
+          "end": 0.12
+        },
+        {
+          "text": "morning,",
+          "start": 0.12,
+          "end": 0.56
+        },
+        {
+          "text": "Guy",
+          "start": 0.82,
+          "end": 1.12
+        },
+        {
+          "text": "One",
+          "start": 1.12,
+          "end": 1.5986274509803922
+        },
+        {
+          "text": "pulled",
+          "start": 1.12,
+          "end": 1.4
+        },
+        {
+          "text": "up",
+          "start": 1.4,
+          "end": 1.58
+        },
+        {
+          "text": "in",
+          "start": 1.58,
+          "end": 1.72
+        },
+        {
+          "text": "a",
+          "start": 1.72,
+          "end": 1.78
+        },
+        {
+          "text": "brand-new",
+          "start": 1.78,
+          "end": 1.94
+        },
+        {
+          "text": "SUV.",
+          "start": 2.28,
+          "end": 2.54
+        },
+        {
+          "text": "Heated",
+          "start": 3.38,
+          "end": 3.44
+        },
+        {
+          "text": "seats.",
+          "start": 3.44,
+          "end": 3.76
+        },
+        {
+          "text": "Big",
+          "start": 4.26,
+          "end": 4.44
+        },
+        {
+          "text": "ego.",
+          "start": 4.44,
+          "end": 4.88
+        },
+        {
+          "text": "Brand-new",
+          "start": 5.22,
+          "end": 5.44
+        },
+        {
+          "text": "monthly",
+          "start": 5.76,
+          "end": 6.04
+        },
+        {
+          "text": "payment.",
+          "start": 6.04,
+          "end": 6.56
+        }
+      ],
+      "gold_words": [],
+      "text": "Monday morning, Guy One pulled up in a brand-new SUV. Heated seats. Big ego. Brand-new monthly payment.",
+      "clip_start_global": 7.437833333333334,
+      "vo_start_global": 7.667833333333334,
+      "clip_duration": 7.434166666666666
+    },
+    {
+      "id": 3,
+      "image": "",
+      "audio": "c:\\Users\\tbnrr\\sightline\\quietledger\\video_01_v3\\audio\\vo_03.wav",
+      "vo_duration": 5.075875,
+      "words": [
+        {
+          "text": "Guy",
+          "start": 0.0,
+          "end": 0.14
+        },
+        {
+          "text": "Two",
+          "start": 0.14,
+          "end": 0.7809038461538462
+        },
+        {
+          "text": "kept",
+          "start": 0.42,
+          "end": 0.68
+        },
+        {
+          "text": "his",
+          "start": 0.68,
+          "end": 0.92
+        },
+        {
+          "text": "paid-off",
+          "start": 0.92,
+          "end": 1.1
+        },
+        {
+          "text": "sedan,",
+          "start": 1.36,
+          "end": 1.6
+        },
+        {
+          "text": "walked",
+          "start": 2.14,
+          "end": 2.32
+        },
+        {
+          "text": "inside,",
+          "start": 2.32,
+          "end": 2.66
+        },
+        {
+          "text": "and",
+          "start": 3.32,
+          "end": 3.42
+        },
+        {
+          "text": "split",
+          "start": 3.42,
+          "end": 3.66
+        },
+        {
+          "text": "that",
+          "start": 3.66,
+          "end": 3.86
+        },
+        {
+          "text": "raise",
+          "start": 3.86,
+          "end": 4.06
+        },
+        {
+          "text": "automatically.",
+          "start": 4.06,
+          "end": 4.68
+        }
+      ],
+      "gold_words": [],
+      "text": "Guy Two kept his paid-off sedan, walked inside, and split that raise automatically.",
+      "clip_start_global": 14.572,
+      "vo_start_global": 14.802,
+      "clip_duration": 5.7158750000000005
+    },
+    {
+      "id": 4,
+      "image": "",
+      "audio": "c:\\Users\\tbnrr\\sightline\\quietledger\\video_01_v3\\audio\\vo_04.wav",
+      "vo_duration": 7.748083333333334,
+      "words": [
+        {
+          "text": "Two",
+          "start": 0.0,
+          "end": 0.3874041666666667
+        },
+        {
+          "text": "thousand",
+          "start": 0.3874041666666667,
+          "end": 0.7748083333333334
+        },
+        {
+          "text": "for",
+          "start": 0.62,
+          "end": 0.8
+        },
+        {
+          "text": "fun.",
+          "start": 0.8,
+          "end": 1.04
+        },
+        {
+          "text": "Eight",
+          "start": 1.04,
+          "end": 1.9370208333333334
+        },
+        {
+          "text": "thousand",
+          "start": 1.9370208333333334,
+          "end": 2.324425
+        },
+        {
+          "text": "straight",
+          "start": 2.26,
+          "end": 2.62
+        },
+        {
+          "text": "into",
+          "start": 2.62,
+          "end": 2.88
+        },
+        {
+          "text": "investments.",
+          "start": 2.88,
+          "end": 3.36
+        },
+        {
+          "text": "At",
+          "start": 3.96,
+          "end": 4.14
+        },
+        {
+          "text": "eight",
+          "start": 4.14,
+          "end": 4.319999999999999
+        },
+        {
+          "text": "percent",
+          "start": 4.319999999999999,
+          "end": 4.64885
+        },
+        {
+          "text": "a",
+          "start": 4.72,
+          "end": 4.88
+        },
+        {
+          "text": "year,",
+          "start": 4.88,
+          "end": 5.16
+        },
+        {
+          "text": "that's",
+          "start": 5.16,
+          "end": 5.6
+        },
+        {
+          "text": "forty-seven",
+          "start": 5.6,
+          "end": 6.1984666666666675
+        },
+        {
+          "text": "grand",
+          "start": 5.92,
+          "end": 6.48
+        },
+        {
+          "text": "in",
+          "start": 6.48,
+          "end": 6.8
+        },
+        {
+          "text": "five",
+          "start": 6.8,
+          "end": 7.360679166666666
+        },
+        {
+          "text": "years.",
+          "start": 7.06,
+          "end": 7.46
+        }
+      ],
+      "gold_words": [],
+      "text": "Two thousand for fun. Eight thousand straight into investments. At eight percent a year, that's forty-seven grand in five years.",
+      "clip_start_global": 19.987875,
+      "vo_start_global": 20.217875,
+      "clip_duration": 8.388083333333334
+    },
+    {
+      "id": 5,
+      "image": "",
+      "audio": "c:\\Users\\tbnrr\\sightline\\quietledger\\video_01_v3\\audio\\vo_05.wav",
+      "vo_duration": 7.125666666666667,
+      "words": [
+        {
+          "text": "Here's",
+          "start": 0.0,
+          "end": 0.22
+        },
+        {
+          "text": "the",
+          "start": 0.22,
+          "end": 0.34
+        },
+        {
+          "text": "trap",
+          "start": 0.34,
+          "end": 0.64
+        },
+        {
+          "text": "nobody",
+          "start": 0.64,
+          "end": 1.16
+        },
+        {
+          "text": "warns",
+          "start": 1.16,
+          "end": 1.58
+        },
+        {
+          "text": "you",
+          "start": 1.58,
+          "end": 1.82
+        },
+        {
+          "text": "about.",
+          "start": 1.82,
+          "end": 2.04
+        },
+        {
+          "text": "A",
+          "start": 2.68,
+          "end": 2.68
+        },
+        {
+          "text": "raise",
+          "start": 2.68,
+          "end": 2.9
+        },
+        {
+          "text": "doesn't",
+          "start": 2.9,
+          "end": 3.42
+        },
+        {
+          "text": "make",
+          "start": 3.42,
+          "end": 3.56
+        },
+        {
+          "text": "you",
+          "start": 3.56,
+          "end": 3.74
+        },
+        {
+          "text": "rich.",
+          "start": 3.74,
+          "end": 4.04
+        },
+        {
+          "text": "It",
+          "start": 4.62,
+          "end": 4.68
+        },
+        {
+          "text": "just",
+          "start": 4.68,
+          "end": 4.86
+        },
+        {
+          "text": "lifts",
+          "start": 4.86,
+          "end": 5.14
+        },
+        {
+          "text": "the",
+          "start": 5.14,
+          "end": 5.46
+        },
+        {
+          "text": "floor",
+          "start": 5.46,
+          "end": 5.74
+        },
+        {
+          "text": "of",
+          "start": 5.74,
+          "end": 6.02
+        },
+        {
+          "text": "what",
+          "start": 6.02,
+          "end": 6.14
+        },
+        {
+          "text": "feels",
+          "start": 6.14,
+          "end": 6.42
+        },
+        {
+          "text": "normal.",
+          "start": 6.42,
+          "end": 6.82
+        }
+      ],
+      "gold_words": [],
+      "text": "Here's the trap nobody warns you about. A raise doesn't make you rich. It just lifts the floor of what feels normal.",
+      "clip_start_global": 28.075958333333332,
+      "vo_start_global": 28.305958333333333,
+      "clip_duration": 7.765666666666666
+    },
+    {
+      "id": 6,
+      "image": "",
+      "audio": "c:\\Users\\tbnrr\\sightline\\quietledger\\video_01_v3\\audio\\vo_06.wav",
+      "vo_duration": 5.37575,
+      "words": [
+        {
+          "text": "Six",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "text": "months",
+          "start": 0.18,
+          "end": 0.42
+        },
+        {
+          "text": "later,",
+          "start": 0.42,
+          "end": 0.78
+        },
+        {
+          "text": "that",
+          "start": 0.78,
+          "end": 1.0
+        },
+        {
+          "text": "SUV",
+          "start": 1.0,
+          "end": 1.36
+        },
+        {
+          "text": "felt",
+          "start": 1.36,
+          "end": 1.88
+        },
+        {
+          "text": "boring.",
+          "start": 1.88,
+          "end": 2.22
+        },
+        {
+          "text": "The",
+          "start": 2.8,
+          "end": 2.86
+        },
+        {
+          "text": "payment?",
+          "start": 2.86,
+          "end": 3.18
+        },
+        {
+          "text": "Still",
+          "start": 3.18,
+          "end": 3.84
+        },
+        {
+          "text": "hit",
+          "start": 3.84,
+          "end": 4.1
+        },
+        {
+          "text": "every",
+          "start": 4.1,
+          "end": 4.42
+        },
+        {
+          "text": "single",
+          "start": 4.42,
+          "end": 4.66
+        },
+        {
+          "text": "month.",
+          "start": 4.66,
+          "end": 5.12
+        }
+      ],
+      "gold_words": [],
+      "text": "Six months later, that SUV felt boring. The payment? Still hit every single month.",
+      "clip_start_global": 35.541624999999996,
+      "vo_start_global": 35.77162499999999,
+      "clip_duration": 6.015750000000001
+    },
+    {
+      "id": 7,
+      "image": "",
+      "audio": "c:\\Users\\tbnrr\\sightline\\quietledger\\video_01_v3\\audio\\vo_07.wav",
+      "vo_duration": 5.563,
+      "words": [
+        {
+          "text": "Meanwhile,",
+          "start": 0.0,
+          "end": 0.22
+        },
+        {
+          "text": "Guy",
+          "start": 0.56,
+          "end": 0.68
+        },
+        {
+          "text": "Two",
+          "start": 0.68,
+          "end": 1.1920714285714284
+        },
+        {
+          "text": "bought",
+          "start": 0.96,
+          "end": 1.22
+        },
+        {
+          "text": "something",
+          "start": 1.22,
+          "end": 1.46
+        },
+        {
+          "text": "way",
+          "start": 1.46,
+          "end": 1.74
+        },
+        {
+          "text": "better.",
+          "start": 1.74,
+          "end": 2.04
+        },
+        {
+          "text": "Months",
+          "start": 2.56,
+          "end": 2.56
+        },
+        {
+          "text": "of",
+          "start": 2.56,
+          "end": 2.76
+        },
+        {
+          "text": "freedom.",
+          "start": 2.76,
+          "end": 3.14
+        },
+        {
+          "text": "Real",
+          "start": 3.5,
+          "end": 3.66
+        },
+        {
+          "text": "sleep.",
+          "start": 3.66,
+          "end": 4.18
+        },
+        {
+          "text": "Zero",
+          "start": 4.7,
+          "end": 4.84
+        },
+        {
+          "text": "panic.",
+          "start": 4.84,
+          "end": 5.28
+        }
+      ],
+      "gold_words": [],
+      "text": "Meanwhile, Guy Two bought something way better. Months of freedom. Real sleep. Zero panic.",
+      "clip_start_global": 41.257374999999996,
+      "vo_start_global": 41.48737499999999,
+      "clip_duration": 6.202999999999999
+    },
+    {
+      "id": 8,
+      "image": "",
+      "audio": "c:\\Users\\tbnrr\\sightline\\quietledger\\video_01_v3\\audio\\vo_08.wav",
+      "vo_duration": 9.053333333333333,
+      "words": [
+        {
+          "text": "Fast",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "text": "forward",
+          "start": 0.16,
+          "end": 0.54
+        },
+        {
+          "text": "five",
+          "start": 0.54,
+          "end": 0.86
+        },
+        {
+          "text": "years.",
+          "start": 0.86,
+          "end": 1.26
+        },
+        {
+          "text": "Same",
+          "start": 2.02,
+          "end": 2.02
+        },
+        {
+          "text": "salary.",
+          "start": 2.02,
+          "end": 2.42
+        },
+        {
+          "text": "One",
+          "start": 3.2,
+          "end": 3.2
+        },
+        {
+          "text": "guy's",
+          "start": 3.2,
+          "end": 3.66
+        },
+        {
+          "text": "car",
+          "start": 3.66,
+          "end": 3.9
+        },
+        {
+          "text": "lost",
+          "start": 3.9,
+          "end": 4.12
+        },
+        {
+          "text": "half",
+          "start": 4.12,
+          "end": 4.44
+        },
+        {
+          "text": "its",
+          "start": 4.44,
+          "end": 4.6
+        },
+        {
+          "text": "value,",
+          "start": 4.6,
+          "end": 5.0
+        },
+        {
+          "text": "praying",
+          "start": 5.0,
+          "end": 5.3
+        },
+        {
+          "text": "for",
+          "start": 5.3,
+          "end": 5.58
+        },
+        {
+          "text": "Friday.",
+          "start": 5.58,
+          "end": 5.92
+        },
+        {
+          "text": "The",
+          "start": 6.6,
+          "end": 6.66
+        },
+        {
+          "text": "other",
+          "start": 6.66,
+          "end": 6.86
+        },
+        {
+          "text": "has",
+          "start": 6.86,
+          "end": 7.08
+        },
+        {
+          "text": "forty-seven",
+          "start": 7.08,
+          "end": 8.230303030303029
+        },
+        {
+          "text": "grand,",
+          "start": 7.44,
+          "end": 8.06
+        },
+        {
+          "text": "stress-free.",
+          "start": 8.06,
+          "end": 8.5
+        }
+      ],
+      "gold_words": [],
+      "text": "Fast forward five years. Same salary. One guy's car lost half its value, praying for Friday. The other has forty-seven grand, stress-free.",
+      "clip_start_global": 47.160374999999995,
+      "vo_start_global": 47.39037499999999,
+      "clip_duration": 9.693333333333333
+    },
+    {
+      "id": 9,
+      "image": "",
+      "audio": "c:\\Users\\tbnrr\\sightline\\quietledger\\video_01_v3\\audio\\vo_09.wav",
+      "vo_duration": 6.152041666666666,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.0,
+          "end": 0.08
+        },
+        {
+          "text": "raise",
+          "start": 0.08,
+          "end": 0.3
+        },
+        {
+          "text": "was",
+          "start": 0.3,
+          "end": 0.64
+        },
+        {
+          "text": "never",
+          "start": 0.64,
+          "end": 0.9
+        },
+        {
+          "text": "the",
+          "start": 0.9,
+          "end": 1.12
+        },
+        {
+          "text": "test.",
+          "start": 1.12,
+          "end": 1.38
+        },
+        {
+          "text": "The",
+          "start": 2.02,
+          "end": 2.04
+        },
+        {
+          "text": "gap",
+          "start": 2.04,
+          "end": 2.22
+        },
+        {
+          "text": "between",
+          "start": 2.22,
+          "end": 2.56
+        },
+        {
+          "text": "what",
+          "start": 2.56,
+          "end": 2.76
+        },
+        {
+          "text": "you",
+          "start": 2.76,
+          "end": 2.92
+        },
+        {
+          "text": "earn",
+          "start": 2.92,
+          "end": 3.14
+        },
+        {
+          "text": "and",
+          "start": 3.14,
+          "end": 3.34
+        },
+        {
+          "text": "keep",
+          "start": 3.34,
+          "end": 3.56
+        },
+        {
+          "text": "is.",
+          "start": 3.56,
+          "end": 3.84
+        },
+        {
+          "text": "Save",
+          "start": 4.36,
+          "end": 4.54
+        },
+        {
+          "text": "this",
+          "start": 4.54,
+          "end": 4.8
+        },
+        {
+          "text": "before",
+          "start": 4.8,
+          "end": 5.02
+        },
+        {
+          "text": "your",
+          "start": 5.02,
+          "end": 5.3
+        },
+        {
+          "text": "next",
+          "start": 5.3,
+          "end": 5.48
+        },
+        {
+          "text": "paycheck.",
+          "start": 5.48,
+          "end": 5.76
+        }
+      ],
+      "gold_words": [],
+      "text": "The raise was never the test. The gap between what you earn and keep is. Save this before your next paycheck.",
+      "clip_start_global": 56.553708333333326,
+      "vo_start_global": 56.78370833333332,
+      "clip_duration": 7.432041666666666
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/studio/hud.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0d0c0b; font-family: "Segoe UI", Arial, sans-serif; }
+    #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+    #webgl { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+    #vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 48%, transparent 38%, rgba(10,12,18,0.62) 100%); }
+    #cap {
+      position: absolute; left: 60px; right: 60px; bottom: 420px; text-align: center;
+      font-size: 72px; font-weight: 900; color: #f3efe6;
+      paint-order: stroke fill; -webkit-text-stroke: 12px #0d0c0b;
+      text-shadow: 0 10px 24px rgba(0,0,0,0.85);
+    }
+    #cap .word { display: inline-block; margin: 0 8px; }
+    #wm { position: absolute; left: 0; right: 0; bottom: 220px; text-align: center; color: rgba(229,190,103,0.68); font-size: 26px; font-weight: 800; letter-spacing: 8px; }
+  </style>
+  <script type="importmap">{"imports":{"three":"/studio/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="webgl" width="1080" height="1920"></canvas>
+    <div id="vig"></div>
+    <div class="ql-time-pill" id="tp">2:47 AM</div>
+    <div class="ql-notif-card danger" id="nc">
+      <div class="ql-notif-label">Bank Alert</div>
+      <div class="ql-notif-value"><span class="ql-notif-dot"></span><span>-$780.00</span></div>
+    </div>
+    <div class="ql-ecg-pill" id="ecg" style="top:165px;opacity:0;">
+      <svg width="240" height="58" viewBox="0 0 240 58">
+        <polyline fill="none" stroke="#f3d268" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"
+          points="0,32 52,32 68,20 82,42 96,32 122,32 134,8 148,52 162,18 176,32 240,32"/>
+      </svg>
+      <div class="ql-ecg-bpm">126<span>BPM</span></div>
+    </div>
+    <div class="ql-rule-card" id="rc" style="opacity:0;top:275px;">
+      <div class="ql-rule-kicker">Quiet Rule #1</div>
+      <div class="ql-rule-title">Keep the gap first.</div>
+    </div>
+    <div id="cap" class="ql-caption-box">car <span class="word active danger">payment</span> hit.</div>
+    <div id="wm">QUIET LEDGER</div>
+  </div>
+  <script type="module">
+    import * as THREE from 'three';
+    import { createBlockyCharacter, poseCharacter } from '/studio/diorama3d.js';
+
+    const W = 1080, H = 1920;
+    const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('webgl'), antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(W, H, false); renderer.setPixelRatio(1);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.24;
+
+    const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b101b);
+    const cam = new THREE.PerspectiveCamera(42, W / H, 0.1, 40);
+    cam.position.set(0.18, 1.98, 2.02); cam.lookAt(0, 1.88, 0);
+
+    scene.add(new THREE.HemisphereLight(0x88a8dc, 0x2a1f16, 0.85));
+    const key = new THREE.PointLight(0xffdfb0, 16, 10, 1.3); key.position.set(1.4, 2.5, 2.4); scene.add(key);
+    const rim = new THREE.DirectionalLight(0x7aa7ee, 0.9); rim.position.set(-3, 3, -1); scene.add(rim);
+
+    // Deep bokeh lights behind head
+    const bCols = [0x2b4a7a, 0x6b5328, 0x22385c, 0x805e28];
+    for (let i = 0; i < 14; i++) {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(0.16 + (i % 3) * 0.08, 12, 12), new THREE.MeshBasicMaterial({ color: bCols[i % 4], transparent: true, opacity: 0.25 }));
+      m.position.set(((i * 1.7) % 5.2) - 2.6, 0.8 + ((i * 1.1) % 3.2), -2.4 - (i % 3) * 0.8);
+      scene.add(m);
+    }
+
+    const ch = createBlockyCharacter({ hoodie: false, shirtColor: 0x24344c });
+    scene.add(ch.root);
+
+    window.__DURATION = 2.0;
+    window.__SAMPLE_TIMES = [
+      { name: 'rig_stressed_alert', t: 0.2 },
+      { name: 'rig_happy_rule', t: 1.2 },
+    ];
+    window.__seekTo = (t) => {
+      if (t < 0.8) {
+        poseCharacter(ch, 'desk_stressed', 0.2, 1);
+        ch.armLPivot.rotation.set(0, 0, 0.1); ch.armRPivot.rotation.set(0, 0, -0.1);
+        ch.bodyPivot.position.y = 0; ch.bodyPivot.rotation.set(0, 0, 0);
+        ch.headPivot.rotation.set(0.06, -0.05, 0);
+        document.getElementById('tp').style.opacity = '1';
+        document.getElementById('nc').style.opacity = '1';
+        document.getElementById('ecg').style.opacity = '0';
+        document.getElementById('rc').style.opacity = '0';
+        document.getElementById('cap').innerHTML = 'car <span class="word active danger">payment</span> hit.';
+      } else {
+        poseCharacter(ch, 'proud', 1.2, 2);
+        ch.headPivot.rotation.set(-0.04, 0.05, 0);
+        document.getElementById('tp').style.opacity = '0';
+        document.getElementById('nc').style.opacity = '0';
+        document.getElementById('ecg').style.opacity = '1';
+        document.getElementById('rc').style.opacity = '1';
+        document.getElementById('cap').innerHTML = 'kept the <span class="word active">gap.</span>';
+      }
+      renderer.render(scene, cam);
+    };
+    window.__seekTo(0.2);
+    window.__READY = true;
+  </script>
+</body>
+</html>

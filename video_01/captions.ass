@@ -1,0 +1,69 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Segoe UI,68,&H00E6EFF3,&H0067BEE5,&H000B0C0D,&H90000000,-1,0,0,0,100,100,1,0,1,6,3,2,90,90,410,1
+Style: Watermark,Segoe UI,28,&H66E6EFF3,&H66E6EFF3,&H000B0C0D,&H00000000,-1,0,0,0,100,100,3,0,1,2,0,2,80,80,220,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:01:09.41,Watermark,,0,0,0,,Q U I E T   L E D G E R
+Dialogue: 1,0:00:00.35,0:00:01.51,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}Two coworkers got the
+Dialogue: 1,0:00:01.51,0:00:02.29,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}{\c&H0067BEE5}exact{\c&H00E6EFF3} {\c&H0067BEE5}same{\c&H00E6EFF3}
+Dialogue: 1,0:00:02.29,0:00:03.20,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}{\c&H0067BEE5}ten-thousand-dollar{\c&H00E6EFF3}
+Dialogue: 1,0:00:03.20,0:00:04.10,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}{\c&H0067BEE5}raise{\c&H00E6EFF3} on a Friday
+Dialogue: 1,0:00:04.10,0:00:04.97,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}afternoon.
+Dialogue: 1,0:00:05.77,0:00:07.01,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}By Monday morning, the
+Dialogue: 1,0:00:07.01,0:00:08.08,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}first one drove into
+Dialogue: 1,0:00:08.08,0:00:08.75,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}the lot in a
+Dialogue: 1,0:00:08.75,0:00:10.27,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}{\c&H0067BEE5}brand-new{\c&H00E6EFF3} {\c&H0067BEE5}SUV.{\c&H00E6EFF3}
+Dialogue: 1,0:00:10.27,0:00:11.42,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}Same commute.
+Dialogue: 1,0:00:11.42,0:00:12.13,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}{\c&H0067BEE5}Different{\c&H00E6EFF3} monthly
+Dialogue: 1,0:00:12.13,0:00:12.92,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}{\c&H0067BEE5}payment.{\c&H00E6EFF3}
+Dialogue: 1,0:00:13.71,0:00:14.80,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}The second one {\c&H0067BEE5}kept{\c&H00E6EFF3}
+Dialogue: 1,0:00:14.80,0:00:16.25,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}his {\c&H0067BEE5}old{\c&H00E6EFF3} sedan, went
+Dialogue: 1,0:00:16.25,0:00:17.50,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}home, and {\c&H0067BEE5}split{\c&H00E6EFF3} the
+Dialogue: 1,0:00:17.50,0:00:18.54,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}{\c&H0067BEE5}raise{\c&H00E6EFF3} before he ever
+Dialogue: 1,0:00:18.54,0:00:19.29,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}saw it.
+Dialogue: 1,0:00:20.09,0:00:21.70,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}Two {\c&H0067BEE5}thousand{\c&H00E6EFF3} for life.
+Dialogue: 1,0:00:21.70,0:00:23.56,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}Better food, a trip,
+Dialogue: 1,0:00:23.56,0:00:24.59,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}breathing room.
+Dialogue: 1,0:00:24.59,0:00:25.74,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}The other {\c&H0067BEE5}eight{\c&H00E6EFF3} {\c&H0067BEE5}thousand{\c&H00E6EFF3}
+Dialogue: 1,0:00:25.74,0:00:26.97,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}{\c&H0067BEE5}quietly{\c&H00E6EFF3} vanished into
+Dialogue: 1,0:00:26.97,0:00:28.78,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}{\c&H0067BEE5}savings{\c&H00E6EFF3} and {\c&H0067BEE5}investments.{\c&H00E6EFF3}
+Dialogue: 1,0:00:29.57,0:00:30.46,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}Here is the strange
+Dialogue: 1,0:00:30.46,0:00:31.72,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}part nobody warns you
+Dialogue: 1,0:00:31.72,0:00:32.47,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}about.
+Dialogue: 1,0:00:32.47,0:00:33.51,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}A raise does not
+Dialogue: 1,0:00:33.51,0:00:34.64,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}make you {\c&H0067BEE5}richer.{\c&H00E6EFF3}
+Dialogue: 1,0:00:34.64,0:00:35.64,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}It just {\c&H0067BEE5}raises{\c&H00E6EFF3} the
+Dialogue: 1,0:00:35.64,0:00:36.62,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}{\c&H0067BEE5}floor{\c&H00E6EFF3} of what feels
+Dialogue: 1,0:00:36.62,0:00:37.39,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}{\c&H0067BEE5}normal.{\c&H00E6EFF3}
+Dialogue: 1,0:00:38.19,0:00:39.64,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}Six months later, the
+Dialogue: 1,0:00:39.64,0:00:41.48,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}SUV felt {\c&H0067BEE5}ordinary.{\c&H00E6EFF3}
+Dialogue: 1,0:00:41.48,0:00:42.88,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}The {\c&H0067BEE5}payment{\c&H00E6EFF3} did not.
+Dialogue: 1,0:00:43.69,0:00:44.99,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}Meanwhile, the quiet
+Dialogue: 1,0:00:44.99,0:00:45.84,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}coworker bought
+Dialogue: 1,0:00:45.84,0:00:46.72,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}something you cannot
+Dialogue: 1,0:00:46.72,0:00:48.21,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}park in a driveway.
+Dialogue: 1,0:00:48.21,0:00:49.08,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}{\c&H0067BEE5}Months{\c&H00E6EFF3} of his {\c&H0067BEE5}own{\c&H00E6EFF3}
+Dialogue: 1,0:00:49.08,0:00:49.82,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}{\c&H0067BEE5}life{\c&H00E6EFF3} where he did
+Dialogue: 1,0:00:49.82,0:00:51.17,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}not have to {\c&H0067BEE5}panic.{\c&H00E6EFF3}
+Dialogue: 1,0:00:51.97,0:00:53.33,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}Five years later, they
+Dialogue: 1,0:00:53.33,0:00:54.42,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}earned the exact {\c&H0067BEE5}same{\c&H00E6EFF3}
+Dialogue: 1,0:00:54.42,0:00:55.34,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}{\c&H0067BEE5}salary.{\c&H00E6EFF3}
+Dialogue: 1,0:00:55.34,0:00:56.80,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}One needed next Friday's
+Dialogue: 1,0:00:56.80,0:00:58.42,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}paycheck to {\c&H0067BEE5}survive.{\c&H00E6EFF3}
+Dialogue: 1,0:00:58.42,0:00:59.75,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}The {\c&H0067BEE5}other{\c&H00E6EFF3} did not.
+Dialogue: 1,0:01:00.54,0:01:01.54,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}The raise was never
+Dialogue: 1,0:01:01.54,0:01:02.47,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}the test.
+Dialogue: 1,0:01:02.47,0:01:03.47,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}The {\c&H0067BEE5}gap{\c&H00E6EFF3} between what
+Dialogue: 1,0:01:03.47,0:01:04.37,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}you {\c&H0067BEE5}earn{\c&H00E6EFF3} and what
+Dialogue: 1,0:01:04.37,0:01:05.46,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}you {\c&H0067BEE5}keep{\c&H00E6EFF3} is.
+Dialogue: 1,0:01:05.46,0:01:06.55,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}{\c&H0067BEE5}Save{\c&H00E6EFF3} this before your
+Dialogue: 1,0:01:06.55,0:01:07.72,Caption,,0,0,0,,{\fscx96\fscy96\t(0,85,\fscx100\fscy100)}next paycheck.

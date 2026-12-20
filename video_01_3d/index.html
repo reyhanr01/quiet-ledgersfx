@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:," />
+  <title>Quiet Ledger — Video #1 (3D Animated)</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/studio/node_modules/three/build/three.module.js"
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #0d0c0b;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+    #stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #0d0c0b;
+    }
+    #webgl {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+      transform-origin: center center;
+    }
+    /* Subtle dark gradient lower zone for effortless caption readability */
+    #vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 42%, transparent 40%, rgba(13,12,11,0.52) 100%),
+        linear-gradient(to bottom, rgba(13,12,11,0.45) 0%, transparent 18%, transparent 56%, rgba(13,12,11,0.72) 78%, rgba(13,12,11,0.92) 100%);
+    }
+    /* Whip-pan flash/blur transition veil */
+    #whip-veil {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(90deg, rgba(13,12,11,0.95) 0%, rgba(229,190,103,0.14) 50%, rgba(13,12,11,0.95) 100%);
+    }
+    /* Fade to black at start / end */
+    #blackout {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: #0d0c0b;
+      opacity: 0;
+    }
+    /* Split screen center gold line (only visible during Scene 8) */
+    #split-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 538px;
+      width: 4px;
+      background: linear-gradient(to bottom, rgba(229,190,103,0.15), rgba(229,190,103,0.92) 25%, rgba(229,190,103,0.92) 75%, rgba(229,190,103,0.15));
+      box-shadow: 0 0 18px rgba(229,190,103,0.55);
+      pointer-events: none;
+      opacity: 0;
+    }
+    /* Upper Hook Pill Banner (matches DhDG3Q_BvEI aesthetic) */
+    #hook-pill {
+      position: absolute;
+      top: 230px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 20px 44px;
+      border-radius: 999px;
+      background: rgba(13, 12, 11, 0.84);
+      border: 2.5px solid rgba(229, 190, 103, 0.55);
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.55);
+      color: #e5be67;
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+    }
+    /* Subtle badge on top-right during Scene 8 split contrast */
+    #split-labels {
+      position: absolute;
+      top: 300px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .split-tag {
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: rgba(13,12,11,0.78);
+    }
+    .split-tag.left { color: #b7c8de; border: 2px solid rgba(183,200,222,0.45); }
+    .split-tag.right { color: #e5be67; border: 2px solid rgba(229,190,103,0.65); }
+
+    /* Karaoke word-by-word bold captions (lower-middle safe zone) */
+    #caption-wrap {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      bottom: 430px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      pointer-events: none;
+    }
+    #caption {
+      text-align: center;
+      font-size: 68px;
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: 0.2px;
+      color: #f3efe6;
+      paint-order: stroke fill;
+      -webkit-text-stroke: 11px #0d0c0b;
+      text-shadow: 0 8px 20px rgba(0, 0, 0, 0.72);
+    }
+    #caption .word {
+      display: inline-block;
+      margin: 0 8px;
+      transform-origin: center bottom;
+      transition: none;
+    }
+    #caption .word.active {
+      color: #e5be67;
+    }
+    #caption .word.spoken {
+      color: #f3efe6;
+    }
+    #caption .word.upcoming {
+      color: rgba(243, 239, 230, 0.88);
+    }
+    /* Subtle brand watermark above TikTok/Reels bottom UI */
+    #watermark {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 220px;
+      text-align: center;
+      color: rgba(229, 190, 103, 0.62);
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      pointer-events: none;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="webgl" width="1080" height="1920"></canvas>
+    <div id="vignette"></div>
+    <div id="split-line"></div>
+    <div id="split-labels">
+      <div class="split-tag left">Spent it all</div>
+      <div class="split-tag right">Kept the gap</div>
+    </div>
+    <div id="s5-labels" style="position:absolute;top:290px;left:0;right:0;display:flex;justify-content:space-around;pointer-events:none;opacity:0;">
+      <div class="split-tag right">Income</div>
+      <div class="split-tag left">Spending</div>
+    </div>
+    <div id="hook-pill">Same $10,000 raise. Two lives.</div>
+    <div id="caption-wrap"><div id="caption"></div></div>
+    <div id="watermark">QUIET LEDGER</div>
+    <div id="whip-veil"></div>
+    <div id="blackout"></div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import {
+      PALETTE,
+      mat,
+      rbox,
+      createBlockyCharacter,
+      poseCharacter,
+      createDeskLamp,
+      createDesk,
+      createChair,
+      createNotebook,
+      createCoin,
+      createEnvelope,
+      createEnvelopeStack,
+      createCar,
+      createStarryWindow,
+      createFloatingOrbs,
+      createRainStreaks,
+      createSteamPuffs,
+      createGlassJarWithCoins,
+      createArmchair,
+      createSuburbanHouse,
+      createKeyFob,
+    } from '/studio/diorama3d.js';
+    import {
+      clamp,
+      lerp,
+      smoothstep,
+      easeInOutCubic,
+      easeOutCubic,
+      easeOutBounce,
+      easeOutBack,
+      applyCameraMove,
+      whipPanAmount,
+    } from '/studio/motion.js';
+
+    const W = 1080, H = 1920;
+    const canvas = document.getElementById('webgl');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(W, H, false);
+    renderer.setPixelRatio(1);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.18;
+
+    const timingsData = await fetch('/video_01/timings.json').then(r => r.json());
+    const TOTAL = timingsData.total_duration;
+    const sceneMeta = timingsData.scenes;
+
+    // Scene visual cut boundaries (snap right at the middle of each crossfade/whip-pan)
+    const CUTS = [0];
+    for (let i = 1; i < sceneMeta.length; i++) {
+      CUTS.push(sceneMeta[i].clip_start_global + 0.18);
+    }
+    CUTS.push(TOTAL + 0.5);
+
+    // Helper: base camera & room builder
+    function makeScene(bgHex = PALETTE.charcoal, fogNear = 14, fogFar = 34) {
+      const s = new THREE.Scene();
+      s.background = new THREE.Color(bgHex);
+      s.fog = new THREE.Fog(bgHex, fogNear, fogFar);
+      const cam = new THREE.PerspectiveCamera(52, W / H, 0.1, 80);
+      return { scene: s, camera: cam };
+    }
+
+    function addBaseLights(scene, warm = true) {
+      const hemi = new THREE.HemisphereLight(warm ? 0x8ea4cc : 0x8aa8d6, 0x3b2d22, warm ? 0.95 : 1.0);
+      scene.add(hemi);
+      const rim = new THREE.DirectionalLight(warm ? 0xffe4b8 : 0x9dc0ee, 0.85);
+      rim.position.set(-4, 5, 5);
+      scene.add(rim);
+      const frontFill = new THREE.DirectionalLight(warm ? 0x9ab0d6 : 0x8cb0e0, 0.48);
+      frontFill.position.set(3, 3, 6);
+      scene.add(frontFill);
+      return { hemi, rim, frontFill };
+    }
+
+    function addRoomBox(scene, wallColor = PALETTE.roomWall, floorColor = 0x1b1511) {
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), mat(floorColor, { roughness: 0.88 }));
+      floor.rotation.x = -Math.PI / 2;
+      floor.receiveShadow = true;
+      const backWall = new THREE.Mesh(new THREE.PlaneGeometry(16, 12), mat(wallColor, { roughness: 0.92 }));
+      backWall.position.set(0, 5.5, -2.8);
+      backWall.receiveShadow = true;
+      scene.add(floor, backWall);
+    }
+
+    // ── SCENE 1: Desk at Midnight (Hook) ─────────────────────────────────────
+    const s1 = makeScene(0x101116, 9, 22);
+    addBaseLights(s1.scene, true);
+    addRoomBox(s1.scene, PALETTE.roomWall, 0x1c1510);
+    const s1Win = createStarryWindow(3.3, 2.9, false);
+    s1Win.position.set(0.1, 3.05, -2.72);
+    s1.scene.add(s1Win);
+
+    const s1Desk = createDesk(3.4, 1.55, 1.12, PALETTE.woodDark);
+    s1Desk.position.set(0.1, 0, -1.0);
+    s1.scene.add(s1Desk);
+    const s1Chair = createChair(PALETTE.woodDark);
+    s1Chair.position.set(-0.62, 0, -1.86);
+    s1Chair.rotation.y = 0.28;
+    s1.scene.add(s1Chair);
+
+    const s1Char = createBlockyCharacter({ hoodie: true });
+    s1Char.root.position.set(-0.56, 0.24, -1.78);
+    s1Char.root.rotation.y = 0.42;
+    s1.scene.add(s1Char.root);
+
+    const s1Lamp = createDeskLamp(1.0, true);
+    s1Lamp.group.position.set(1.22, 1.19, -1.08);
+    s1.scene.add(s1Lamp.group);
+
+    const s1Book = createNotebook(0.95);
+    s1Book.position.set(-0.08, 1.19, -0.96);
+    s1Book.rotation.y = 0.08;
+    const s1Env = createEnvelope(1.05);
+    s1Env.position.set(0.68, 1.21, -0.78);
+    s1Env.rotation.y = -0.35;
+    s1.scene.add(s1Book, s1Env);
+
+    const s1Orbs = createFloatingOrbs(22, 5.2, 4.0, 3.2);
+    s1Orbs.group.position.set(0, 2.3, -1.0);
+    s1.scene.add(s1Orbs.group);
+
+    // ── SCENE 2: Parking Lot + Brand-New SUV ─────────────────────────────────
+    const s2 = makeScene(0x0d1220, 12, 32);
+    addBaseLights(s2.scene, false);
+    const s2Floor = new THREE.Mesh(new THREE.PlaneGeometry(36, 36), mat(0x161920, { roughness: 0.42, metalness: 0.15 }));
+    s2Floor.rotation.x = -Math.PI / 2;
+    s2Floor.receiveShadow = true;
+    s2.scene.add(s2Floor);
+
+    // Parking lines
+    for (let i = -2; i <= 2; i++) {
+      const line = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 5.2), mat(0x555b66, { roughness: 0.85 }));
+      line.rotation.x = -Math.PI / 2;
+      line.position.set(i * 2.75, 0.01, -0.4);
+      s2.scene.add(line);
+    }
+
+    // Distant city silhouette blocks
+    for (let i = 0; i < 10; i++) {
+      const bh = 3.2 + (i % 4) * 1.4;
+      const bw = 2.0 + (i % 3) * 0.6;
+      const b = rbox(bw, bh, 2.0, 0.08, mat(0x121828, { roughness: 0.9 }));
+      b.position.set(-12 + i * 2.7, bh / 2, -13 - (i % 2) * 2.5);
+      s2.scene.add(b);
+    }
+
+    // Streetlamp
+    const pole = rbox(0.16, 5.4, 0.16, 0.03, mat(0x2d323d, { roughness: 0.6, metalness: 0.4 }));
+    pole.position.set(-1.35, 2.7, -2.5);
+    const arm = rbox(1.7, 0.14, 0.14, 0.03, mat(0x2d323d, { roughness: 0.6, metalness: 0.4 }));
+    arm.position.set(-0.6, 5.3, -2.5);
+    const head = rbox(0.75, 0.16, 0.42, 0.04, mat(0xffe19c, { emissive: PALETTE.gold, emissiveIntensity: 3.0 }));
+    head.position.set(0.15, 5.2, -2.5);
+    const s2Light = new THREE.PointLight(PALETTE.goldBright, 24.0, 18.0, 1.35);
+    s2Light.position.set(0.15, 4.9, -1.6);
+    s2Light.castShadow = true;
+    const s2Cone = new THREE.Mesh(
+      new THREE.ConeGeometry(3.2, 5.3, 24, 1, true),
+      new THREE.MeshBasicMaterial({ color: PALETTE.gold, transparent: true, opacity: 0.04, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending })
+    );
+    s2Cone.position.set(0.15, 2.6, -2.5);
+    const s2Fill = new THREE.PointLight(0xaec6eb, 14.0, 18.0, 1.3);
+    s2Fill.position.set(3.2, 2.6, 4.8);
+    s2.scene.add(pole, arm, head, s2Light, s2Cone, s2Fill);
+
+    const s2Suv = createCar('suv');
+    s2Suv.position.set(-0.35, 0, -0.45);
+    s2Suv.rotation.y = 0.68;
+    s2.scene.add(s2Suv);
+
+    const s2Char = createBlockyCharacter({ hoodie: false, shirtColor: 0x242a34 });
+    s2Char.root.position.set(1.55, 0, 0.85);
+    s2Char.root.rotation.y = -0.58;
+    s2.scene.add(s2Char.root);
+
+    const s2Orbs = createFloatingOrbs(18, 7, 5, 5);
+    s2Orbs.group.position.set(0, 2.8, -1);
+    s2.scene.add(s2Orbs.group);
+
+    // ── SCENE 3: Modest Sedan & Cozy House (Character Actually Walks!) ───────
+    const s3 = makeScene(0x0c1528, 12, 34);
+    addBaseLights(s3.scene, true);
+    const s3Ground = new THREE.Mesh(new THREE.PlaneGeometry(36, 36), mat(0x16221c, { roughness: 0.95 }));
+    s3Ground.rotation.x = -Math.PI / 2;
+    s3Ground.receiveShadow = true;
+    const s3MoonFill = new THREE.PointLight(0x9bc0ee, 16, 20, 1.2);
+    s3MoonFill.position.set(1.5, 4.2, 7.5);
+    s3.scene.add(s3Ground, s3MoonFill);
+    const drive = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 10), mat(0x282b31, { roughness: 0.88 }));
+    drive.rotation.x = -Math.PI / 2;
+    drive.position.set(-1.3, 0.01, 2.0);
+    const walkPath = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 7.5), mat(0x3a3734, { roughness: 0.9 }));
+    walkPath.rotation.x = -Math.PI / 2;
+    walkPath.position.set(1.2, 0.015, 1.5);
+    s3.scene.add(drive, walkPath);
+
+    const s3House = createSuburbanHouse();
+    s3House.position.set(0.6, 0, -3.2);
+    s3.scene.add(s3House);
+
+    // Simple low-poly night trees
+    for (const [tx, tz, sc] of [[-4.2, -1.5, 1.05], [4.6, -2.0, 1.15], [-3.4, -5.2, 0.9]]) {
+      const trunk = rbox(0.32, 1.3, 0.32, 0.04, mat(PALETTE.woodDark));
+      trunk.position.set(tx, 0.65 * sc, tz);
+      const foliage = new THREE.Mesh(new THREE.DodecahedronGeometry(1.1 * sc, 0), mat(0x1f3026, { roughness: 0.9 }));
+      foliage.position.set(tx, 2.1 * sc, tz);
+      foliage.castShadow = true;
+      s3.scene.add(trunk, foliage);
+    }
+
+    const s3Sedan = createCar('sedan');
+    s3Sedan.position.set(-1.35, 0, 1.2);
+    s3Sedan.rotation.y = 0.04;
+    s3.scene.add(s3Sedan);
+
+    const s3Char = createBlockyCharacter({ hoodie: true });
+    const s3Env = createEnvelope(0.75);
+    s3Env.position.set(0, -0.72, 0.14);
+    s3Env.rotation.x = 0.4;
+    s3Char.armRPivot.add(s3Env);
+    s3.scene.add(s3Char.root);
+
+    const s3Orbs = createFloatingOrbs(18, 9, 5, 6);
+    s3Orbs.group.position.set(0, 3.0, -1.5);
+    s3.scene.add(s3Orbs.group);
+
+    // ── SCENE 4: Close-up Splitting the Raise (2 Coins vs 8 Coins Falling!) ─
+    const s4 = makeScene(0x0f0e0d, 7, 18);
+    addBaseLights(s4.scene, true);
+    addRoomBox(s4.scene, PALETTE.roomWallWarm, 0x1a1410);
+    const s4Win = createStarryWindow(3.0, 2.6, false);
+    s4Win.position.set(-0.2, 2.95, -2.72);
+    s4.scene.add(s4Win);
+    const s4Desk = createDesk(3.8, 2.0, 1.12, PALETTE.woodDark);
+    s4Desk.position.set(0, 0, -0.9);
+    s4.scene.add(s4Desk);
+    const s4Lamp = createDeskLamp(1.08, true);
+    s4Lamp.group.position.set(1.22, 1.19, -1.25);
+    s4.scene.add(s4Lamp.group);
+    const s4Book = createNotebook(1.05);
+    s4Book.position.set(-0.08, 1.19, -0.45);
+    s4Book.rotation.y = 0.06;
+    const s4Pencil = rbox(0.055, 0.055, 0.92, 0.02, mat(PALETTE.woodLight, { roughness: 0.7 }));
+    s4Pencil.position.set(0.86, 1.22, -0.42);
+    s4Pencil.rotation.y = -0.35;
+    s4.scene.add(s4Book, s4Pencil);
+
+    // Animated coin stacks: 2 on the left (for life), 8 on the right (quietly kept)
+    const s4LeftCoins = [];
+    for (let i = 0; i < 2; i++) {
+      const c = createCoin(0.27, 0.082);
+      c.position.set(-0.56, 1.24 + i * 0.086, -1.16);
+      s4.scene.add(c);
+      s4LeftCoins.push(c);
+    }
+    const s4RightCoins = [];
+    for (let i = 0; i < 8; i++) {
+      const c = createCoin(0.27, 0.082);
+      c.position.set(0.30, 1.24 + i * 0.086, -1.18);
+      s4.scene.add(c);
+      s4RightCoins.push(c);
+    }
+    const s4Orbs = createFloatingOrbs(20, 4.0, 3.0, 3.0);
+    s4Orbs.group.position.set(0, 2.2, -1.0);
+    s4.scene.add(s4Orbs.group);
+
+    // ── SCENE 5: Rising "New Normal" Floor Metaphor (Zero-clip, ultra-clear!) ─
+    const s5 = makeScene(0x0c0e14, 10, 30);
+    const s5Hemi = new THREE.HemisphereLight(0x5b6c88, 0x12141b, 0.78);
+    s5.scene.add(s5Hemi);
+
+    const s5FrontFill = new THREE.DirectionalLight(0xaac2e2, 0.52);
+    s5FrontFill.position.set(2.5, 4.0, 7.0);
+    s5.scene.add(s5FrontFill);
+
+    // Silky-smooth radial golden glow sprite behind the top horizon
+    function makeGlowSprite(size, innerCol, midCol, outerCol) {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+      const grad = ctx.createRadialGradient(256, 256, 0, 256, 256, 256);
+      grad.addColorStop(0.0, innerCol);
+      grad.addColorStop(0.24, midCol);
+      grad.addColorStop(0.58, outerCol);
+      grad.addColorStop(1.0, 'rgba(229,190,103,0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 512, 512);
+      const tex = new THREE.CanvasTexture(c);
+      const sp = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: tex,
+          transparent: true,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        })
+      );
+      sp.scale.set(size, size, 1);
+      return sp;
+    }
+
+    // Distant warm golden greatness horizon rising gently at upper center
+    const s5Glow = makeGlowSprite(
+      14.0,
+      'rgba(255,244,205,0.68)',
+      'rgba(229,190,103,0.34)',
+      'rgba(185,130,45,0.08)'
+    );
+    s5Glow.position.set(0, 4.8, -5.2);
+    s5.scene.add(s5Glow);
+
+    const s5TopLight = new THREE.PointLight(PALETTE.goldBright, 26, 24, 1.25);
+    s5TopLight.position.set(0, 5.2, -1.5);
+    s5.scene.add(s5TopLight);
+
+    const s5CharRim = new THREE.PointLight(0xffe5a8, 16, 12, 1.3);
+    s5.scene.add(s5CharRim);
+
+    // Subtle horizontal level reference lines in background (shows vertical rise clearly!)
+    for (let i = 0; i < 6; i++) {
+      const ly = 0.6 + i * 0.95;
+      const tick = new THREE.Mesh(
+        new THREE.BoxGeometry(8.5, 0.025, 0.025),
+        new THREE.MeshBasicMaterial({ color: i < 2 ? 0x354054 : 0x6f5a32, transparent: true, opacity: 0.42 })
+      );
+      tick.position.set(0, ly, -2.6);
+      s5.scene.add(tick);
+    }
+
+    // Dark "old boring floor" remaining behind at bottom
+    const s5OldFloor = rbox(7.2, 0.20, 3.6, 0.04, mat(0x161a22, { roughness: 0.92 }));
+    s5OldFloor.position.set(0, 0.1, -0.4);
+    s5.scene.add(s5OldFloor);
+
+    // Left pillar: Income rising (placed cleanly behind rising floor slab!)
+    const s5IncMat = mat(PALETTE.gold, { roughness: 0.32, metalness: 0.55, emissive: 0x996d1e, emissiveIntensity: 0.55 });
+    const s5IncBar = rbox(0.86, 1.0, 0.86, 0.08, s5IncMat);
+    s5IncBar.position.set(-1.72, 0.7, -1.55);
+    s5.scene.add(s5IncBar);
+
+    // Right pillar: Spending / lifestyle rising right behind it (cool slate-blue!)
+    const s5ExpMat = mat(0x4c6380, { roughness: 0.45, metalness: 0.25, emissive: 0x20314a, emissiveIntensity: 0.4 });
+    const s5ExpBar = rbox(0.86, 1.0, 0.86, 0.08, s5ExpMat);
+    s5ExpBar.position.set(1.72, 0.7, -1.55);
+    s5.scene.add(s5ExpBar);
+
+    // Center rising "NEW NORMAL" floor slab carrying the character smoothly upward (zero pillar clipping!)
+    const s5Platform = new THREE.Group();
+    const s5Slab = rbox(4.8, 0.22, 1.55, 0.06, mat(0x26282f, { roughness: 0.62 }));
+    const s5Edge = new THREE.Mesh(
+      new THREE.BoxGeometry(4.62, 0.055, 0.09),
+      mat(PALETTE.goldBright, { emissive: PALETTE.gold, emissiveIntensity: 2.2 })
+    );
+    s5Edge.position.set(0, 0.06, 0.76);
+    const s5GlowLine = new THREE.Mesh(
+      new THREE.BoxGeometry(4.62, 0.04, 0.09),
+      mat(PALETTE.goldBright, { emissive: PALETTE.gold, emissiveIntensity: 1.6 })
+    );
+    s5GlowLine.position.set(0, -0.07, 0.76);
+    s5Platform.add(s5Slab, s5Edge, s5GlowLine);
+
+    // Character stands calmly planted solidly on top of the rising slab (ZERO clipping!)
+    const s5Char = createBlockyCharacter({ hoodie: true, shirtColor: 0x3b404c });
+    s5Char.root.position.set(0, 0.11, 0.05);
+    s5Platform.add(s5Char.root);
+    s5.scene.add(s5Platform);
+
+    // Floating golden dust motes rising around him
+    const s5Orbs = createFloatingOrbs(28, 7.0, 8.5, 5.0, PALETTE.goldBright);
+    s5Orbs.group.position.set(0, 3.4, -1.5);
+    s5.scene.add(s5Orbs.group);
+
+    // ── SCENE 6: 6 Months Later — Stressed at Rainy Desk ────────────────────
+    const s6 = makeScene(0x0c0e14, 8, 20);
+    addBaseLights(s6.scene, false);
+    addRoomBox(s6.scene, 0x161a24, 0x14151a);
+    const s6Win = createStarryWindow(3.3, 2.9, true);
+    s6Win.position.set(-0.3, 3.05, -2.72);
+    const s6Rain = createRainStreaks(46, 3.1, 2.7);
+    s6Rain.group.position.set(-0.3, 3.05, -2.66);
+    s6.scene.add(s6Win, s6Rain.group);
+
+    const s6Desk = createDesk(3.5, 1.6, 1.12, PALETTE.woodDark);
+    s6Desk.position.set(0.05, 0, -1.0);
+    s6.scene.add(s6Desk);
+    const s6Chair = createChair(0x221b17);
+    s6Chair.position.set(-0.18, 0, -1.84);
+    s6.scene.add(s6Chair);
+
+    const s6Char = createBlockyCharacter({ hoodie: false, shirtColor: 0x22262e });
+    s6Char.root.position.set(-0.18, 0.24, -1.78);
+    s6Char.root.rotation.y = 0.08;
+    s6.scene.add(s6Char.root);
+
+    const s6Lamp = createDeskLamp(1.0, true);
+    s6Lamp.group.position.set(1.24, 1.19, -1.02);
+    s6.scene.add(s6Lamp.group);
+
+    const s6BillsL = createEnvelopeStack(12, 3);
+    s6BillsL.position.set(-0.98, 1.19, -0.92);
+    const s6BillsR = createEnvelopeStack(8, 9);
+    s6BillsR.position.set(0.66, 1.19, -1.16);
+    const s6Key = createKeyFob();
+    s6Key.position.set(0.24, 1.22, -0.58);
+    s6Key.rotation.y = 0.72;
+    s6.scene.add(s6BillsL, s6BillsR, s6Key);
+
+    // ── SCENE 7: Calm Armchair + Steaming Mug (Orbital Camera!) ─────────────
+    const s7 = makeScene(0x0d1018, 10, 24);
+    addBaseLights(s7.scene, true);
+    addRoomBox(s7.scene, 0x1a1c22, 0x221a14);
+    const s7Win = createStarryWindow(4.0, 2.9, false);
+    s7Win.position.set(0.0, 3.05, -2.72);
+    s7.scene.add(s7Win);
+    const s7Warm = new THREE.PointLight(PALETTE.goldBright, 12.0, 10.0, 1.4);
+    s7Warm.position.set(2.3, 2.8, 1.1);
+    s7Warm.castShadow = true;
+    s7.scene.add(s7Warm);
+
+    const s7Chair = createArmchair();
+    s7Chair.position.set(0.35, 0, -0.95);
+    s7Chair.rotation.y = -0.32;
+    s7.scene.add(s7Chair);
+
+    const s7Char = createBlockyCharacter({ hoodie: true });
+    s7Char.root.position.set(0.32, 0.34, -0.92);
+    s7Char.root.rotation.y = -0.32;
+    s7.scene.add(s7Char.root);
+
+    // Cream mug nestled in character's hands (below face, gentle steam rising to side)
+    const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.14, 0.28, 14), mat(PALETTE.cream, { roughness: 0.35 }));
+    mug.position.set(0.18, 1.30, -0.34);
+    const s7Steam = createSteamPuffs(7);
+    s7Steam.group.position.set(0.02, 1.48, -0.34);
+    s7.scene.add(mug, s7Steam.group);
+
+    const s7Orbs = createFloatingOrbs(22, 6, 4.5, 4);
+    s7Orbs.group.position.set(0, 2.6, -1.2);
+    s7.scene.add(s7Orbs.group);
+
+    // ── SCENE 8: TRUE 3D Split-Screen (Left Cool Stressed vs Right Warm Calm) ─
+    const s8L = makeScene(0x0c121b, 8, 20);
+    s8L.scene.add(new THREE.HemisphereLight(0x7d9ec4, 0x18202c, 0.72));
+    const s8LLight = new THREE.PointLight(0xbdd6f5, 20, 12, 1.3);
+    s8LLight.position.set(0.2, 3.6, 0.4);
+    s8LLight.castShadow = true;
+    s8L.scene.add(s8LLight);
+    const s8LFill = new THREE.DirectionalLight(0xaac8ef, 0.72);
+    s8LFill.position.set(-2, 3, 5);
+    s8L.scene.add(s8LFill);
+    addRoomBox(s8L.scene, 0x182230, 0x141922);
+    const s8LWin = createStarryWindow(2.8, 2.6, true);
+    s8LWin.position.set(0, 3.0, -2.72);
+    s8L.scene.add(s8LWin);
+    const s8LDesk = createDesk(2.8, 1.5, 1.12, 0x2f3640);
+    s8LDesk.position.set(0, 0, -1.0);
+    const s8LChair = createChair(0x232830);
+    s8LChair.position.set(0, 0, -1.86);
+    const s8LChar = createBlockyCharacter({ hoodie: false, shirtColor: 0x232934 });
+    s8LChar.root.position.set(0, 0.24, -1.78);
+    const s8LB1 = createEnvelopeStack(14, 5);
+    s8LB1.position.set(-0.82, 1.19, -0.82);
+    const s8LB2 = createEnvelopeStack(11, 13);
+    s8LB2.position.set(0.76, 1.19, -1.0);
+    s8L.scene.add(s8LDesk, s8LChair, s8LChar.root, s8LB1, s8LB2);
+    s8L.camera.fov = 58;
+    s8L.camera.aspect = (W / 2) / H;
+    s8L.camera.updateProjectionMatrix();
+
+    const s8R = makeScene(0x16110c, 8, 20);
+    addBaseLights(s8R.scene, true);
+    addRoomBox(s8R.scene, 0x2e2116, 0x241a12);
+    const s8RWin = createStarryWindow(2.8, 2.6, false);
+    s8RWin.position.set(0, 3.0, -2.72);
+    s8R.scene.add(s8RWin);
+    const s8RDesk = createDesk(2.8, 1.5, 1.12, PALETTE.woodMid);
+    s8RDesk.position.set(0, 0, -1.0);
+    const s8RChair = createChair(PALETTE.woodDark);
+    s8RChair.position.set(0, 0, -1.86);
+    const s8RChar = createBlockyCharacter({ hoodie: true });
+    s8RChar.root.position.set(0, 0.24, -1.78);
+    const s8RLamp = createDeskLamp(0.88, true);
+    s8RLamp.group.position.set(-0.98, 1.19, -1.05);
+    s8RLamp.group.rotation.y = Math.PI;
+    const s8RBook = createNotebook(0.88);
+    s8RBook.position.set(-0.08, 1.19, -0.85);
+    const s8RJar = createGlassJarWithCoins(7);
+    s8RJar.group.position.set(0.78, 1.19, -0.88);
+    s8R.scene.add(s8RDesk, s8RChair, s8RChar.root, s8RLamp.group, s8RBook, s8RJar.group);
+    s8R.camera.fov = 58;
+    s8R.camera.aspect = (W / 2) / H;
+    s8R.camera.updateProjectionMatrix();
+
+    // ── SCENE 9: Hero Closing Shot (Echoes Brand Logo!) ──────────────────────
+    const s9 = makeScene(0x0d0c0b, 8, 20);
+    addBaseLights(s9.scene, true);
+    addRoomBox(s9.scene, 0x1a1714, 0x15110d);
+    const s9Win = createStarryWindow(3.3, 3.0, false);
+    s9Win.position.set(0, 3.05, -2.72);
+    s9.scene.add(s9Win);
+    const s9Desk = createDesk(3.6, 1.7, 1.12, PALETTE.woodDark);
+    s9Desk.position.set(0, 0, -1.0);
+    s9.scene.add(s9Desk);
+    const s9Lamp = createDeskLamp(1.16, true);
+    s9Lamp.group.position.set(-0.62, 1.19, -1.05);
+    s9Lamp.group.rotation.y = Math.PI;
+    s9.scene.add(s9Lamp.group);
+    const s9Book = createNotebook(1.06);
+    s9Book.position.set(0.06, 1.19, -0.78);
+    s9Book.rotation.y = 0.08;
+    s9.scene.add(s9Book);
+    // Tall & small coin stacks matching Scene 4/logo
+    for (let i = 0; i < 6; i++) {
+      const c = createCoin(0.24, 0.078);
+      c.position.set(0.84, 1.24 + i * 0.082, -1.10);
+      s9.scene.add(c);
+    }
+    for (let i = 0; i < 2; i++) {
+      const c = createCoin(0.24, 0.078);
+      c.position.set(1.30, 1.24 + i * 0.082, -0.92);
+      s9.scene.add(c);
+    }
+    const s9Orbs = createFloatingOrbs(26, 4.6, 3.6, 3.0);
+    s9Orbs.group.position.set(0, 2.3, -1.0);
+    s9.scene.add(s9Orbs.group);
+
+    // ── Karaoke Caption Chunker ──────────────────────────────────────────────
+    const norm = w => w.toLowerCase().replace(/[^a-z0-9\-]/g, '').replace(/^-+|-+$/g, '');
+    const captionChunks = [];
+    for (const sc of sceneMeta) {
+      const offset = sc.vo_start_global;
+      const rawTokens = sc.text.split(/\s+/);
+      let rIdx = 0;
+      const enriched = sc.words.map(w => {
+        let display = w.text.trim();
+        const nw = norm(display);
+        for (let k = rIdx; k < Math.min(rIdx + 3, rawTokens.length); k++) {
+          if (norm(rawTokens[k]) === nw) {
+            display = rawTokens[k];
+            rIdx = k + 1;
+            break;
+          }
+        }
+        return { text: display, start: offset + w.start, end: offset + w.end };
+      });
+      // Group into crisp 2–4 word chunks
+      let cur = [];
+      let len = 0;
+      for (const ew of enriched) {
+        if (cur.length && (cur.length >= 4 || len + ew.text.length + 1 > 22)) {
+          captionChunks.push({ words: cur, start: cur[0].start, end: cur[cur.length - 1].end });
+          cur = [];
+          len = 0;
+        }
+        cur.push(ew);
+        len += ew.text.length + (cur.length > 1 ? 1 : 0);
+        if (/[.?!:]$/.test(ew.text)) {
+          captionChunks.push({ words: cur, start: cur[0].start, end: cur[cur.length - 1].end });
+          cur = [];
+          len = 0;
+        }
+      }
+      if (cur.length) {
+        captionChunks.push({ words: cur, start: cur[0].start, end: cur[cur.length - 1].end });
+      }
+    }
+    // Extend chunk hold cleanly without overlapping the next chunk
+    for (let i = 0; i < captionChunks.length; i++) {
+      const ch = captionChunks[i];
+      if (i + 1 < captionChunks.length) {
+        const gap = captionChunks[i + 1].start - ch.end;
+        ch.end = gap < 0.38 ? captionChunks[i + 1].start : ch.end + 0.18;
+      } else {
+        ch.end += 0.35;
+      }
+    }
+
+    const captionEl = document.getElementById('caption');
+    const hookPill = document.getElementById('hook-pill');
+    const whipVeil = document.getElementById('whip-veil');
+    const blackout = document.getElementById('blackout');
+    const splitLine = document.getElementById('split-line');
+    const splitLabels = document.getElementById('split-labels');
+    const s5Labels = document.getElementById('s5-labels');
+
+    function updateCaptions(t) {
+      let activeChunk = null;
+      for (const ch of captionChunks) {
+        if (t >= ch.start && t < ch.end) { activeChunk = ch; break; }
+      }
+      if (!activeChunk) {
+        captionEl.innerHTML = '';
+        return;
+      }
+      const chunkPop = easeOutBack(clamp((t - activeChunk.start) / 0.11), 1.35);
+      captionEl.style.transform = `scale(${lerp(0.92, 1.0, chunkPop).toFixed(3)})`;
+
+      const html = activeChunk.words.map((w, idx) => {
+        const isCurrent = t >= w.start && t <= (w.end + 0.08);
+        const isSpoken = t > w.end + 0.08;
+        const cls = isCurrent ? 'active' : isSpoken ? 'spoken' : 'upcoming';
+        const pop = isCurrent ? easeOutCubic(clamp((t - w.start) / 0.09)) : 0;
+        const sc = isCurrent ? (1.0 + 0.09 * Math.sin(pop * Math.PI * 0.5)) : 1.0;
+        return `<span class="word ${cls}" style="transform:scale(${sc.toFixed(3)})">${w.text}</span>`;
+      }).join(' ');
+      captionEl.innerHTML = html;
+    }
+
+    function renderAt(t) {
+      // Determine active scene 1..9
+      let sIdx = 0;
+      for (let i = 0; i < 9; i++) {
+        if (t >= CUTS[i]) sIdx = i;
+      }
+      const sStart = CUTS[sIdx];
+      const sDur = Math.max(0.1, CUTS[sIdx + 1] - sStart);
+      const u = clamp((t - sStart) / sDur); // local 0..1 progress
+
+      // Reset scene-specific overlays
+      splitLine.style.opacity = sIdx === 7 ? '1' : '0';
+      splitLabels.style.opacity = sIdx === 7 ? `${smoothstep(0.05, 0.20, u).toFixed(3)}` : '0';
+      s5Labels.style.opacity = sIdx === 4 ? `${(smoothstep(0.04, 0.16, u) * (1 - smoothstep(0.90, 0.99, u))).toFixed(3)}` : '0';
+
+      // Render active 3D scene
+      renderer.setScissorTest(false);
+      renderer.setViewport(0, 0, W, H);
+
+      if (sIdx === 0) {
+        poseCharacter(s1Char, 'desk_calm', t, 1);
+        s1Orbs.update(t);
+        s1Lamp.light.intensity = 10.2 + Math.sin(t * 5.2) * 0.28;
+        applyCameraMove(s1.camera, { pos: [2.5, 2.85, 5.2], look: [0.1, 1.55, -1.25] }, { pos: [1.85, 2.55, 4.1], look: [0.05, 1.55, -1.25] }, u);
+        renderer.render(s1.scene, s1.camera);
+      } else if (sIdx === 1) {
+        poseCharacter(s2Char, 'proud', t, 2);
+        s2Orbs.update(t);
+        applyCameraMove(s2.camera, { pos: [6.4, 2.6, 8.8], look: [0.25, 1.25, -0.35] }, { pos: [4.2, 2.2, 7.6], look: [0.15, 1.22, -0.25] }, u);
+        renderer.render(s2.scene, s2.camera);
+      } else if (sIdx === 2) {
+        // Character actually walks up the driveway toward the glowing front door!
+        poseCharacter(s3Char, 'walk', t, 3);
+        const wz = lerp(3.4, -0.2, easeInOutCubic(u));
+        const wx = lerp(1.15, 1.05, u);
+        s3Char.root.position.set(wx, 0, wz);
+        s3Char.root.rotation.y = Math.PI + 0.08;
+        s3Orbs.update(t);
+        applyCameraMove(s3.camera, { pos: [3.6, 3.2, 11.4], look: [-0.25, 1.85, -1.2] }, { pos: [2.6, 2.8, 9.4], look: [0.15, 1.9, -1.6] }, u);
+        renderer.render(s3.scene, s3.camera);
+      } else if (sIdx === 3) {
+        // Coins physically drop and stack one-by-one with spring bounce!
+        const localT = t - sStart;
+        s4LeftCoins.forEach((c, i) => {
+          const dropT = 0.75 + i * 0.42;
+          const p = clamp((localT - dropT) / 0.36);
+          c.visible = localT >= dropT;
+          c.position.y = lerp(2.6, 1.24 + i * 0.086, easeOutBounce(p));
+        });
+        s4RightCoins.forEach((c, i) => {
+          const dropT = 3.7 + i * 0.32;
+          const p = clamp((localT - dropT) / 0.34);
+          c.visible = localT >= dropT;
+          c.position.y = lerp(2.9, 1.24 + i * 0.086, easeOutBounce(p));
+        });
+        s4Orbs.update(t);
+        s4Lamp.light.intensity = 10.6 + Math.sin(t * 4.7) * 0.25;
+        applyCameraMove(s4.camera, { pos: [-1.85, 2.85, 3.35], look: [0.12, 1.48, -1.0] }, { pos: [0.65, 2.65, 3.15], look: [0.12, 1.52, -1.05] }, u);
+        renderer.render(s4.scene, s4.camera);
+      } else if (sIdx === 4) {
+        // Silky-smooth rising "new normal" floor metaphor:
+        //   0..0.38 : gold income bar rises smoothly on the left
+        //   0.28..0.68 : slate spending bar chases it up on the right
+        //   0.38..0.90 : glowing "normal" floor slab smoothly lifts character right up with them!
+        const incP = easeInOutCubic(clamp((u - 0.10) / 0.34));
+        const expP = easeInOutCubic(clamp((u - 0.32) / 0.38));
+        const flrP = easeInOutCubic(clamp((u - 0.40) / 0.48));
+
+        const incH = lerp(0.8, 3.6, incP);
+        s5IncBar.scale.set(1, incH, 1);
+        s5IncBar.position.y = 0.2 + incH / 2;
+
+        const expH = lerp(0.8, 3.55, expP);
+        s5ExpBar.scale.set(1, expH, 1);
+        s5ExpBar.position.y = 0.2 + expH / 2;
+
+        const platformY = lerp(0.65, 2.75, flrP);
+        s5Platform.position.y = platformY;
+
+        // Expressive calm character animation: glances at income (left), then expenses (right), then straight ahead
+        poseCharacter(s5Char, 'idle', t, 5);
+        let lookY = 0;
+        if (u < 0.35) lookY = lerp(0, -0.45, smoothstep(0.08, 0.22, u));
+        else if (u < 0.65) lookY = lerp(-0.45, 0.45, smoothstep(0.35, 0.50, u));
+        else lookY = lerp(0.45, 0.0, smoothstep(0.65, 0.80, u));
+        s5Char.headPivot.rotation.y = lookY;
+        s5Char.headPivot.rotation.x = lerp(0.06, -0.10, flrP);
+
+        // Background warms softly from cool dark bottom → golden horizon as floor lifts
+        const bgCol = new THREE.Color(0x0b0e15).lerp(new THREE.Color(0x1f180e), easeInOutCubic(u) * 0.85);
+        s5.scene.background = bgCol;
+        s5.scene.fog.color = bgCol;
+        const glowScale = 14.0 * (1.0 + u * 0.16 + Math.sin(t * 2.1) * 0.03);
+        s5Glow.scale.set(glowScale, glowScale, 1);
+        s5Glow.position.y = lerp(4.2, 5.8, flrP);
+        s5TopLight.intensity = 22 + flrP * 20;
+        s5CharRim.position.set(0.0, platformY + 2.5, 2.2);
+        s5Orbs.update(t);
+
+        // Smooth steady tracking camera rising softly with the platform
+        applyCameraMove(
+          s5.camera,
+          { pos: [0.65, 2.55, 7.6], look: [0, 1.85, -0.8] },
+          { pos: [-0.45, 4.15, 7.9], look: [0, 3.65, -0.9] },
+          u
+        );
+        renderer.render(s5.scene, s5.camera);
+      } else if (sIdx === 5) {
+        poseCharacter(s6Char, 'desk_stressed', t, 6);
+        s6Rain.update(t);
+        s6Lamp.light.intensity = 9.5 + Math.sin(t * 6.5) * 0.35;
+        applyCameraMove(s6.camera, { pos: [2.1, 2.7, 4.7], look: [-0.05, 1.55, -1.35] }, { pos: [1.35, 2.45, 3.8], look: [-0.1, 1.55, -1.35] }, u);
+        renderer.render(s6.scene, s6.camera);
+      } else if (sIdx === 6) {
+        // Smooth 3D orbital camera around calm character sipping mug!
+        poseCharacter(s7Char, 'sit_mug', t, 7);
+        s7Steam.update(t);
+        s7Orbs.update(t);
+        const angle = lerp(-0.52, 0.44, easeInOutCubic(u));
+        const rad = lerp(5.9, 5.1, u);
+        s7.camera.position.set(0.32 + Math.sin(angle) * rad, 2.25, -0.92 + Math.cos(angle) * rad);
+        s7.camera.lookAt(0.22, 1.65, -0.95);
+        renderer.render(s7.scene, s7.camera);
+      } else if (sIdx === 7) {
+        // True 3D side-by-side split viewport!
+        poseCharacter(s8LChar, 'desk_panic', t, 8);
+        poseCharacter(s8RChar, 'desk_happy', t, 9);
+        const fill = clamp((t - sStart) / 3.0);
+        s8RJar.coins.forEach((c, i) => {
+          const cp = clamp((fill * 7) - i);
+          c.visible = cp > 0;
+          c.scale.setScalar(easeOutBack(cp, 1.3));
+        });
+        applyCameraMove(s8L.camera, { pos: [0.45, 2.75, 5.8], look: [0, 1.52, -1.2] }, { pos: [0.15, 2.55, 5.0], look: [0, 1.50, -1.25] }, u);
+        applyCameraMove(s8R.camera, { pos: [-0.45, 2.75, 5.8], look: [0, 1.52, -1.2] }, { pos: [-0.15, 2.55, 5.0], look: [0, 1.50, -1.25] }, u);
+        renderer.setScissorTest(true);
+        renderer.setViewport(0, 0, W / 2, H);
+        renderer.setScissor(0, 0, W / 2, H);
+        renderer.render(s8L.scene, s8L.camera);
+        renderer.setViewport(W / 2, 0, W / 2, H);
+        renderer.setScissor(W / 2, 0, W / 2, H);
+        renderer.render(s8R.scene, s8R.camera);
+        renderer.setScissorTest(false);
+      } else {
+        // Scene 9: Timeless hero closing shot echoing brand logo
+        s9Orbs.update(t);
+        s9Lamp.light.intensity = 10.8 + Math.sin(t * 3.8) * 0.25;
+        applyCameraMove(s9.camera, { pos: [1.35, 2.55, 3.85], look: [0.18, 1.55, -0.95] }, { pos: [0.45, 2.65, 4.95], look: [0.18, 1.50, -1.0] }, u);
+        renderer.render(s9.scene, s9.camera);
+      }
+
+      // Whip-pan transition blur/veil at cuts 1..8
+      const whip = whipPanAmount(t, CUTS.slice(1, 9), 0.19);
+      if (whip > 0.01) {
+        canvas.style.filter = `blur(${(whip * 10).toFixed(1)}px)`;
+        canvas.style.transform = `scale(${(1 + whip * 0.045).toFixed(3)})`;
+        whipVeil.style.opacity = (whip * 0.58).toFixed(3);
+      } else {
+        canvas.style.filter = 'none';
+        canvas.style.transform = 'none';
+        whipVeil.style.opacity = '0';
+      }
+
+      // Hook pill banner during opening 0.15s..4.5s
+      const pillIn = smoothstep(0.05, 0.35, t);
+      const pillOut = 1 - smoothstep(4.2, 4.75, t);
+      const pillAlpha = pillIn * pillOut;
+      hookPill.style.opacity = pillAlpha.toFixed(3);
+      hookPill.style.transform = `translateX(-50%) translateY(${lerp(-18, 0, easeOutCubic(pillIn)).toFixed(1)}px)`;
+
+      // Opening fade-in & closing fade-out
+      const fadeIn = 1 - smoothstep(0, 0.45, t);
+      const fadeOut = smoothstep(TOTAL - 1.15, TOTAL - 0.05, t);
+      blackout.style.opacity = Math.max(fadeIn, fadeOut).toFixed(3);
+
+      // Synced karaoke captions
+      updateCaptions(t);
+    }
+
+    window.__DURATION = TOTAL;
+    window.__SAMPLE_TIMES = [
+      { name: '01_desk_hook', t: 2.2 },
+      { name: '02_suv_lot', t: 8.8 },
+      { name: '03_sedan_walk', t: 16.0 },
+      { name: '04_coins_split', t: 26.2 },
+      { name: '05_stairs_start', t: 30.2 },
+      { name: '05_stairs_climb', t: 33.6 },
+      { name: '05_stairs_top', t: 36.8 },
+      { name: '06_rainy_stress', t: 40.3 },
+      { name: '07_mug_orbit', t: 47.0 },
+      { name: '08_split_compare', t: 55.5 },
+      { name: '09_logo_hero', t: 64.5 },
+    ];
+    window.__seekTo = (t) => {
+      renderAt(clamp(t, 0, TOTAL));
+    };
+
+    // Render initial frame & mark ready
+    renderAt(0.3);
+    window.__READY = true;
+  </script>
+</body>
+</html>
